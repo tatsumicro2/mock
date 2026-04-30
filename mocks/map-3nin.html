@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3-nin — 親密な 3 人だけの位置共有</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.01 350); --ink:oklch(22% 0.04 350); --sub:oklch(50% 0.02 350); --rose:oklch(72% 0.13 15); --plum:oklch(45% 0.18 340); --line:oklch(88% 0.01 350); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Zen Kaku Gothic New","Outfit",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Outfit"; font-weight:900; font-size:24px; color:var(--plum); }
+  .btn { padding:12px 24px; border-radius:999px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--plum); color:white; font-family:inherit; }
+  .hero { padding:80px 0 40px; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; }
+  .tag { display:inline-block; padding:6px 14px; border-radius:999px; background:color-mix(in oklch, var(--plum) 12%, transparent); color:var(--plum); font-weight:700; font-size:13px; margin-bottom:24px; }
+  h1 { font-size:clamp(38px,5vw,58px); font-weight:900; line-height:1.15; letter-spacing:-0.02em; margin-bottom:24px; }
+  h1 em { color:var(--plum); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .venn { width:100%; aspect-ratio:1; max-width:420px; margin:0 auto; position:relative; }
+  .circle { position:absolute; width:60%; height:60%; border-radius:50%; mix-blend-mode:multiply; opacity:0.7; display:grid; place-items:center; color:white; font-weight:900; font-size:18px; }
+  .c1 { background:var(--rose); top:0; left:20%; }
+  .c2 { background:var(--plum); top:30%; left:0; }
+  .c3 { background:oklch(60% 0.15 280); top:30%; right:0; }
+  section { padding:60px 0; }
+  .why { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { padding:24px; background:white; border:1px solid var(--line); border-radius:16px; }
+  .card h4 { font-size:18px; margin-bottom:8px; }
+  .card p { font-size:14px; color:var(--sub); }
+  .price { background:var(--plum); color:white; border-radius:24px; padding:48px 32px; text-align:center; margin:32px 0; }
+  .price .amt { font-family:"Outfit"; font-size:48px; font-weight:900; margin:16px 0; }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.why{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">3-nin</div><button class="btn">招待を待つ</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <span class="tag">PRIVATE 3-PERSON CIRCLE</span>
+      <h1><em>5 人</em>じゃなくて、<br><em>3 人</em>だけ。</h1>
+      <p class="lead">親友・恋人・家族の中から「本当に深く繋がりたい 3 人」を選ぶ位置共有 SNS。広く浅くより、狭く深く。広告ゼロ、月額制。</p>
+      <button class="btn" style="padding:14px 28px;">3 人を選ぶ</button>
+    </div>
+    <div class="venn">
+      <div class="circle c1">A</div>
+      <div class="circle c2">B</div>
+      <div class="circle c3">C</div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="why">
+    <div class="card"><h4>📍 親密の限界</h4><p>研究上、本当に親密な関係は 3〜5 人とされる。3 人に絞ることで関係の深さを保つ。</p></div>
+    <div class="card"><h4>🪧 広告ゼロ</h4><p>月額制でマネタイズ、データを売らない。Zenly が解けなかった課題を解く。</p></div>
+    <div class="card"><h4>🌙 ゴーストモード</h4><p>1 日の中で 3 人ともに非表示時間を持てる。常時共有疲れを軽減。</p></div>
+  </div>
+</section>
+<section class="container">
+  <div class="price">
+    <div>3-nin Pro</div>
+    <div class="amt">¥380 / 月</div>
+    <p>3 人と無制限共有・広告ゼロ・無限履歴</p>
+  </div>
+</section>
+<footer>© 2026 3-nin — Three is enough.</footer>
+</body>
+</html>

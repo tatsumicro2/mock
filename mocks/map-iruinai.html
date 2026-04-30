@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>いる・いない — 家族・カップル限定の最小位置共有</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(96% 0.005 60); --ink:oklch(22% 0.02 60); --sub:oklch(48% 0.02 60); --warm:oklch(60% 0.10 50); --line:oklch(85% 0.01 60); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Klee One",serif; background:var(--bg); color:var(--ink); line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .container { max-width:960px; margin:0 auto; padding:0 32px; }
+  header { padding:28px 0; }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size:24px; font-weight:600; }
+  .btn { padding:12px 24px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); font-family:inherit; cursor:pointer; }
+  .hero { padding:80px 0; text-align:center; }
+  h1 { font-size:clamp(48px,7vw,88px); font-weight:400; line-height:1.1; margin-bottom:24px; }
+  h1 em { color:var(--warm); font-style:normal; }
+  .lead { font-size:18px; color:var(--sub); max-width:540px; margin:0 auto 48px; }
+  .states { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:600px; margin:0 auto; }
+  .state { padding:60px 32px; border:2px solid var(--line); border-radius:24px; text-align:center; background:white; }
+  .state .icon { font-size:80px; margin-bottom:16px; }
+  .state .label { font-size:32px; font-weight:600; margin-bottom:8px; }
+  .state.iru { background:color-mix(in oklch, var(--warm) 8%, white); border-color:var(--warm); }
+  .state.iru .label { color:var(--warm); }
+  section { padding:60px 0; }
+  .why { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; max-width:760px; margin:0 auto; }
+  .why-card { padding:24px; border-left:3px solid var(--warm); background:white; border-radius:0 12px 12px 0; }
+  .why-card h4 { font-size:18px; margin-bottom:8px; }
+  .why-card p { color:var(--sub); font-size:14px; }
+  footer { padding:40px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:700px){ .states,.why{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">いる・いない</div><button class="btn">家族と始める</button></div></header>
+<section class="hero">
+  <div class="container">
+    <h1>位置情報じゃなくて、<br><em>気配</em>だけ。</h1>
+    <p class="lead">家族・恋人とのあいだに、細かい座標も移動経路もいらない。「いる」か「いない」、それだけが伝わる、いちばん小さい共有アプリ。</p>
+    <div class="states">
+      <div class="state iru">
+        <div class="icon">🏠</div>
+        <div class="label">いる</div>
+        <p>家にいます · 12 分前から</p>
+      </div>
+      <div class="state">
+        <div class="icon">🚪</div>
+        <div class="label">いない</div>
+        <p>外に出ています · 3 時間 23 分</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <h2 style="font-size:32px;text-align:center;margin-bottom:40px;font-weight:400;"><em style="color:var(--warm);font-style:normal;">小さい</em>から、続く。</h2>
+  <div class="why">
+    <div class="why-card"><h4>監視じゃない</h4><p>場所も経路も時間も追わない。「家にいる安心」だけ。</p></div>
+    <div class="why-card"><h4>バッテリー激軽</h4><p>Wi-Fi 接続だけ判定。GPS も常時通信もしない。</p></div>
+    <div class="why-card"><h4>最大 4 人</h4><p>家族 / カップル / 親子向け、一生もの。</p></div>
+    <div class="why-card"><h4>月 280 円</h4><p>広告なし、データ売らない、あくまで気配だけ。</p></div>
+  </div>
+</section>
+<footer>© 2026 いる・いない — A quiet way to know.</footer>
+</body>
+</html>

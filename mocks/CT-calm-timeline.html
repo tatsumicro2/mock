@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calm Timeline — アルゴリズムのない、テキストの場所。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(96% 0.012 90);
+    --paper-2: oklch(98% 0.008 85);
+    --ink: oklch(20% 0.02 250);
+    --ink-sub: oklch(45% 0.02 250);
+    --indigo: oklch(35% 0.13 260);
+    --line: oklch(86% 0.015 90);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Inter", sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Cormorant Garamond", serif; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  header { padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: 0.05em; }
+  .logo .em { color: var(--indigo); font-style: italic; font-family: "Cormorant Garamond"; }
+  .btn { padding: 12px 24px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: inherit; cursor: pointer; transition: all .2s; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+
+  .hero { padding: 100px 0 60px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .hero h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(48px, 6vw, 80px); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 28px; }
+  .hero h1 em { font-style: italic; color: var(--indigo); }
+  .hero .ja { font-size: 22px; font-weight: 700; margin: 8px 0 24px; line-height: 1.4; }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; max-width: 460px; }
+
+  .timeline-mock {
+    background: var(--paper-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 28px;
+    box-shadow: 0 30px 60px -30px oklch(20% 0.05 250 / 0.2);
+  }
+  .timeline-head { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .timeline-head h4 { font-family: "Cormorant Garamond"; font-size: 20px; font-style: italic; }
+  .timeline-head .meta { font-family: "Inter"; font-size: 12px; color: var(--ink-sub); letter-spacing: 0.05em; }
+  .post { padding: 18px 0; border-bottom: 1px dashed var(--line); }
+  .post:last-child { border-bottom: none; }
+  .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .post-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--indigo); color: white; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .post-name { font-weight: 700; font-size: 14px; }
+  .post-time { font-family: "Inter"; font-size: 11px; color: var(--ink-sub); margin-left: auto; }
+  .post-body { font-size: 14px; color: var(--ink); line-height: 1.7; }
+
+  section { padding: 80px 0; }
+  .section-title { font-family: "Cormorant Garamond"; font-size: 48px; font-weight: 400; text-align: center; margin-bottom: 16px; }
+  .section-title em { font-style: italic; color: var(--indigo); }
+  .section-lead { text-align: center; color: var(--ink-sub); max-width: 540px; margin: 0 auto 56px; }
+
+  .vs {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px;
+    align-items: stretch; max-width: 900px; margin: 0 auto;
+  }
+  .vs-col { padding: 32px; border: 1px solid var(--line); border-radius: 4px; }
+  .vs-col h5 { font-family: "Inter"; font-size: 12px; letter-spacing: 0.15em; color: var(--ink-sub); text-transform: uppercase; margin-bottom: 12px; }
+  .vs-col h4 { font-family: "Cormorant Garamond"; font-size: 32px; font-style: italic; margin-bottom: 16px; }
+  .vs-col.them { background: oklch(98% 0.005 250); }
+  .vs-col.us { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .vs-col.us h5 { color: oklch(75% 0.05 90); }
+  .vs-col ul { list-style: none; }
+  .vs-col li { padding: 6px 0; font-size: 14px; }
+  .vs-col li::before { content: "—  "; color: var(--ink-sub); }
+  .vs-col.us li::before { color: oklch(70% 0.13 90); }
+  .vs-divider { display: flex; align-items: center; justify-content: center; font-family: "Cormorant Garamond"; font-style: italic; font-size: 32px; color: var(--ink-sub); }
+
+  .price-block { background: var(--paper-2); border-radius: 4px; padding: 60px 40px; text-align: center; max-width: 600px; margin: 40px auto; border: 1px solid var(--line); }
+  .price-block h2 { font-family: "Cormorant Garamond"; font-size: 40px; font-weight: 400; margin-bottom: 12px; }
+  .price-block .amt { font-family: "Cormorant Garamond"; font-size: 64px; font-style: italic; color: var(--indigo); }
+  .price-block p { color: var(--ink-sub); margin: 16px 0 24px; }
+
+  footer { padding: 40px 0; border-top: 1px solid var(--line); text-align: center; color: var(--ink-sub); font-size: 13px; font-family: "Inter"; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .vs { grid-template-columns: 1fr; }
+    .vs-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Calm <span class="em">Timeline</span></div>
+    <button class="btn">招待を待つ</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <h1>An <em>algorithm-free</em><br>place for words.</h1>
+      <p class="ja">アルゴリズムのない、<br>テキストの場所。</p>
+      <p class="lead">フォロー時系列だけ。広告ゼロ。リールも、おすすめも、推し下げもない。読み書きが好きな人のための、月額制 SNS。</p>
+      <button class="btn btn-primary" style="padding: 14px 28px;">アカウントを予約する</button>
+    </div>
+    <div class="timeline-mock">
+      <div class="timeline-head">
+        <h4>Your timeline</h4>
+        <span class="meta">FOLLOWING ・ 2026.04.25</span>
+      </div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-avatar">M</div>
+          <div class="post-name">Mariko</div>
+          <span class="post-time">2 hours ago</span>
+        </div>
+        <div class="post-body">朝の散歩で、近所の桜が散り始めているのに気づいた。落ちた花びらの絨毯のほうが、満開より好きかもしれない。</div>
+      </div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-avatar">K</div>
+          <div class="post-name">Kenji</div>
+          <span class="post-time">5 hours ago</span>
+        </div>
+        <div class="post-body">2 ヶ月かけて読んだ『失われた時を求めて』第 1 巻、ようやく読了。要約も解説もいいけど、読み終えた疲労感は実物にしかない。</div>
+      </div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-avatar">A</div>
+          <div class="post-name">Ayako</div>
+          <span class="post-time">Yesterday</span>
+        </div>
+        <div class="post-body">仕事のチャットを 1 日全部閉じてみた。集中できるかと思ったら、違うストレスが代わりに来た。完全な静けさには訓練がいる。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title"><em>差し引きの</em> SNS。</h2>
+  <p class="section-lead">引いて引いて、残った所だけ。</p>
+  <div class="vs">
+    <div class="vs-col them">
+      <h5>OTHERS</h5>
+      <h4>普通の SNS</h4>
+      <ul>
+        <li>アルゴリズム順</li>
+        <li>広告とリール</li>
+        <li>推し下げ・推し上げ</li>
+        <li>無限スクロール</li>
+        <li>通知ハイジャック</li>
+      </ul>
+    </div>
+    <div class="vs-divider">vs</div>
+    <div class="vs-col us">
+      <h5>CALM TIMELINE</h5>
+      <h4>静かな場所</h4>
+      <ul>
+        <li>フォロー時系列のみ</li>
+        <li>広告ゼロ</li>
+        <li>1 日 1 回のまとめ通知</li>
+        <li>ハッシュタグ検索</li>
+        <li>500 字までのテキスト中心</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="price-block">
+    <h2>料金</h2>
+    <div class="amt">¥480</div>
+    <p>月額。広告ゼロ、無料プランなし。<br>そうじゃないと、結局アルゴリズムが要る。</p>
+    <button class="btn btn-primary">招待リストに登録</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Calm Timeline — Words, in order.
+</footer>
+
+</body>
+</html>

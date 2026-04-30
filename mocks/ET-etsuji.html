@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Etsuji — 「いいな」と「いいの？」を、両立する。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(96% 0.02 100);
+    --moss: oklch(45% 0.12 145);
+    --moss-lt: oklch(75% 0.10 140);
+    --clay: oklch(55% 0.12 50);
+    --ink: oklch(22% 0.03 120);
+    --ink-sub: oklch(45% 0.02 120);
+    --line: oklch(85% 0.02 100);
+    --card: oklch(99% 0.005 90);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Outfit", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 900; font-size: 24px; color: var(--moss); letter-spacing: -0.02em; }
+  .btn { padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--moss); color: white; }
+
+  .hero { padding: 60px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--moss); }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; max-width: 480px; }
+
+  .compare {
+    background: var(--card); border-radius: 24px; padding: 28px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px oklch(40% 0.08 145 / 0.18);
+  }
+  .compare-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .compare-head .pic { width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, var(--clay), oklch(70% 0.13 80)); }
+  .compare-head h4 { font-size: 16px; }
+  .compare-head p { font-size: 12px; color: var(--ink-sub); }
+  .compare-row {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 16px;
+    padding: 14px 0; border-bottom: 1px dashed var(--line); align-items: center;
+  }
+  .compare-row .name { font-size: 14px; font-weight: 700; }
+  .compare-row .meta { font-size: 11px; color: var(--ink-sub); }
+  .compare-row .price { font-weight: 900; font-size: 16px; color: var(--ink); font-family: "Outfit"; }
+  .ethical-bar { display: flex; align-items: center; gap: 6px; }
+  .ethical-bar .dots { display: flex; gap: 2px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+  .dot.on { background: var(--moss); }
+  .ethical-bar .label { font-size: 11px; font-weight: 700; color: var(--moss); font-family: "Outfit"; }
+
+  section { padding: 60px 0; }
+  .section-title { font-size: 36px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+  .section-lead { color: var(--ink-sub); text-align: center; margin-bottom: 48px; }
+
+  .axes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .axis { padding: 24px; background: var(--card); border-radius: 16px; border: 1px solid var(--line); }
+  .axis .icon { font-size: 32px; margin-bottom: 12px; }
+  .axis h5 { font-size: 16px; margin-bottom: 8px; }
+  .axis p { font-size: 13px; color: var(--ink-sub); }
+
+  .ethical-cta {
+    background: var(--moss); color: white; border-radius: 24px; padding: 60px 40px; margin: 40px 0;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+  }
+  .ethical-cta h2 { font-size: 32px; margin-bottom: 12px; }
+  .ethical-cta p { color: oklch(95% 0.03 145); margin-bottom: 24px; }
+  .ethical-cta .btn { background: white; color: var(--moss); }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--ink-sub); font-size: 13px; text-align: center; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .ethical-cta { grid-template-columns: 1fr; }
+    .axes { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Etsuji 越路</div>
+    <button class="btn btn-primary">使ってみる</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <h1>「<em>いいな</em>」と<br>「いいの？」を、<br>両立する。</h1>
+      <p class="lead">SHEIN や Temu の安さに惹かれつつ、罪悪感を感じる Z 世代へ。1 枚の服を撮ると、価格 × エシカル度で似たアイテムを並べて比較。</p>
+      <button class="btn btn-primary" style="padding: 14px 28px;">服を撮影して比較</button>
+    </div>
+    <div class="compare">
+      <div class="compare-head">
+        <div class="pic"></div>
+        <div>
+          <h4>春のリネンシャツ風</h4>
+          <p>Z 世代に人気のテイスト ・ 似た商品 4 件</p>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div>
+          <div class="name">SHEIN — 980 円</div>
+          <div class="meta">中国製 / 化学物質懸念 / 速配</div>
+        </div>
+        <div class="ethical-bar">
+          <span class="dots">
+            <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </span>
+        </div>
+        <div class="price">¥980</div>
+      </div>
+      <div class="compare-row">
+        <div>
+          <div class="name">2nd STREET 古着</div>
+          <div class="meta">中古 / リユース / 状態 A</div>
+        </div>
+        <div class="ethical-bar">
+          <span class="dots">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span>
+          </span>
+        </div>
+        <div class="price">¥1,800</div>
+      </div>
+      <div class="compare-row">
+        <div>
+          <div class="name">PEOPLE TREE フェアトレード</div>
+          <div class="meta">オーガニックリネン / 国際認証</div>
+        </div>
+        <div class="ethical-bar">
+          <span class="dots">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span>
+          </span>
+        </div>
+        <div class="price">¥7,800</div>
+      </div>
+      <div class="compare-row">
+        <div>
+          <div class="name">国産小ロット工房</div>
+          <div class="meta">愛知 / 1 枚仕立て</div>
+        </div>
+        <div class="ethical-bar">
+          <span class="dots">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span>
+          </span>
+        </div>
+        <div class="price">¥12,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">エシカル度 4 軸スコア</h2>
+  <p class="section-lead">単純な「good / bad」ではなく、4 つの観点を可視化。</p>
+  <div class="axes">
+    <div class="axis">
+      <div class="icon">🌿</div>
+      <h5>素材</h5>
+      <p>オーガニック / リサイクル / 化学物質検査済み</p>
+    </div>
+    <div class="axis">
+      <div class="icon">🤝</div>
+      <h5>労働</h5>
+      <p>フェアトレード認証 / 工場の透明性</p>
+    </div>
+    <div class="axis">
+      <div class="icon">🚛</div>
+      <h5>輸送</h5>
+      <p>国内製造 / 配送のカーボン</p>
+    </div>
+    <div class="axis">
+      <div class="icon">♻️</div>
+      <h5>循環</h5>
+      <p>リユース / リペア対応 / 中古市場</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="ethical-cta">
+    <div>
+      <h2>後悔しない、<br>プチプラの新しい形。</h2>
+      <p>無料で 5 件まで比較。Pro は月 280 円で無制限 + フィルタ強化。</p>
+    </div>
+    <div style="text-align: right;">
+      <button class="btn">無料で試す</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Etsuji — Less guilt, more wear.
+</footer>
+
+</body>
+</html>

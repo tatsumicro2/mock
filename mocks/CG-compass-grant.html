@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compass — 補助金、知らずに取り逃さない。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(98% 0.005 250);
+    --navy: oklch(28% 0.08 260);
+    --navy-2: oklch(20% 0.07 260);
+    --gold: oklch(70% 0.13 75);
+    --ink: oklch(20% 0.02 260);
+    --ink-sub: oklch(45% 0.02 260);
+    --line: oklch(86% 0.01 250);
+    --card: oklch(100% 0 0);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Serif JP", "Inter", serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 24px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 22px; color: var(--navy); }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    display: grid; place-items: center;
+  }
+  .btn { padding: 12px 24px; border-radius: 4px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: "Inter"; }
+  .btn-primary { background: var(--navy); color: white; }
+
+  .hero { padding: 100px 0 60px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .gold-tag { display: inline-block; padding: 6px 14px; background: color-mix(in oklch, var(--gold) 20%, transparent); color: oklch(50% 0.13 75); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; margin-bottom: 24px; font-family: "Inter"; }
+  h1 { font-size: clamp(40px, 5vw, 60px); font-weight: 900; line-height: 1.15; margin-bottom: 24px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--navy); border-bottom: 4px solid var(--gold); padding-bottom: 4px; }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; font-family: "Noto Serif JP"; max-width: 480px; }
+
+  .grant-card {
+    background: var(--card); border-radius: 4px; padding: 32px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px oklch(28% 0.05 260 / 0.25);
+    border-left: 4px solid var(--navy);
+  }
+  .grant-card .label { font-family: "Inter"; font-size: 12px; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; }
+  .grant-card h3 { font-size: 22px; margin-bottom: 16px; }
+  .grant-amount { font-size: 36px; font-weight: 900; color: var(--navy); margin-bottom: 4px; font-family: "Inter"; }
+  .grant-amount .yen { font-size: 16px; color: var(--ink-sub); margin-left: 4px; }
+  .grant-meta { font-size: 13px; color: var(--ink-sub); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+  .grant-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .grant-tag { padding: 4px 10px; font-size: 11px; background: oklch(95% 0.01 260); border-radius: 999px; color: var(--ink-sub); font-family: "Inter"; }
+  .grant-card .deadline { margin-top: 16px; padding: 12px; background: color-mix(in oklch, var(--gold) 15%, transparent); border-radius: 4px; font-weight: 700; font-size: 14px; }
+
+  section { padding: 80px 0; }
+  .section-title { font-size: 36px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+  .section-lead { color: var(--ink-sub); text-align: center; margin-bottom: 56px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  .stats-strip {
+    background: var(--navy); color: white;
+    padding: 60px 40px; border-radius: 4px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+  }
+  .stat .num { font-family: "Inter"; font-size: 48px; font-weight: 900; color: var(--gold); }
+  .stat .label { font-size: 13px; color: oklch(85% 0.02 260); margin-top: 4px; font-family: "Inter"; letter-spacing: 0.05em; }
+
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 800px; margin: 0 auto; }
+  .price-tier { padding: 36px; border: 1px solid var(--line); border-radius: 4px; }
+  .price-tier.pro { border: 2px solid var(--navy); background: oklch(99% 0.01 260); }
+  .price-tier h4 { font-size: 22px; margin-bottom: 8px; }
+  .price-tier .amt { font-family: "Inter"; font-size: 40px; font-weight: 900; margin: 16px 0; color: var(--navy); }
+  .price-tier .amt .per { font-size: 14px; color: var(--ink-sub); }
+  .price-tier ul { list-style: none; margin: 16px 0; font-family: "Inter"; }
+  .price-tier li { padding: 8px 0; font-size: 14px; border-bottom: 1px dashed var(--line); }
+  .price-tier li::before { content: "◆ "; color: var(--gold); }
+
+  footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--ink-sub); font-size: 13px; text-align: center; font-family: "Inter"; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .pricing { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">◆</span>Compass</div>
+    <button class="btn btn-primary">無料 30 日トライアル</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <span class="gold-tag">FOR SMALL & MEDIUM BUSINESSES</span>
+      <h1>補助金、<em>知らずに</em><br>取り逃さない。</h1>
+      <p class="lead">中小企業が知らずに取り逃す補助金は、年 100 万円以上にのぼります。Compass は、あなたの業種・地域・規模に合う補助金を、毎日 AI が探してお知らせします。</p>
+      <button class="btn btn-primary" style="padding: 16px 32px; font-size: 15px;">業種を入力して無料診断</button>
+    </div>
+    <div class="grant-card">
+      <span class="label">マッチ率 92%</span>
+      <h3>事業再構築補助金 第 18 回</h3>
+      <div class="grant-amount">800<span class="yen">万円</span></div>
+      <div class="grant-meta">中小企業庁 / 製造業 / 設備投資 / 全国</div>
+      <div class="grant-tags">
+        <span class="grant-tag">設備投資</span>
+        <span class="grant-tag">DX</span>
+        <span class="grant-tag">製造業</span>
+      </div>
+      <div class="deadline">⏰ 締切まで 28 日</div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg);">
+  <div class="container">
+    <div class="stats-strip">
+      <div class="stat">
+        <div class="num">2,400+</div>
+        <div class="label">監視中の補助金</div>
+      </div>
+      <div class="stat">
+        <div class="num">1,700</div>
+        <div class="label">対応自治体</div>
+      </div>
+      <div class="stat">
+        <div class="num">毎日</div>
+        <div class="label">AI クロール</div>
+      </div>
+      <div class="stat">
+        <div class="num">¥100M</div>
+        <div class="label">利用者の累計獲得額</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">プラン</h2>
+  <p class="section-lead">経費で通る価格帯、無駄な機能なし。</p>
+  <div class="pricing">
+    <div class="price-tier">
+      <h4>個人事業主</h4>
+      <div class="amt">¥2,980 <span class="per">/ 月</span></div>
+      <ul>
+        <li>業種・地域マッチング</li>
+        <li>新着メール / LINE 通知</li>
+        <li>申請書テンプレ DL</li>
+        <li>月 1 回の診断レポート</li>
+      </ul>
+    </div>
+    <div class="price-tier pro">
+      <h4>法人プラン</h4>
+      <div class="amt">¥9,800 <span class="per">/ 月</span></div>
+      <ul>
+        <li>個人プランの全機能</li>
+        <li>5 名までシェア</li>
+        <li>申請書 AI 下書き</li>
+        <li>専門家への相談割引</li>
+        <li>API / Slack 連携</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Compass — Find the funding you didn't know existed.
+</footer>
+
+</body>
+</html>

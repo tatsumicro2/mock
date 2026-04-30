@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jikka Map — 実家と自分、共同編集の地図</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(96% 0.018 70); --ink:oklch(22% 0.04 60); --sub:oklch(48% 0.02 60); --warm:oklch(55% 0.12 50); --line:oklch(85% 0.02 70); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Shippori Mincho",serif; background:var(--bg); color:var(--ink); line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 32px; }
+  header { padding:24px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size:24px; font-weight:700; }
+  .btn { padding:12px 24px; background:var(--ink); color:var(--bg); font-family:inherit; cursor:pointer; border:none; }
+  .hero { padding:80px 0; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; }
+  h1 { font-size:clamp(38px,5vw,60px); font-weight:700; line-height:1.2; margin-bottom:24px; }
+  h1 em { color:var(--warm); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .split-map { background:white; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .map-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .mini-map { aspect-ratio:1; border-radius:12px; padding:16px; position:relative; }
+  .mini-map.mama { background:linear-gradient(135deg, oklch(95% 0.04 80), oklch(98% 0.02 60)); }
+  .mini-map.me { background:linear-gradient(135deg, oklch(95% 0.04 30), oklch(98% 0.02 50)); }
+  .mm-label { font-family:"Inter"; font-size:11px; letter-spacing:0.1em; color:var(--sub); text-transform:uppercase; margin-bottom:8px; }
+  .mm-title { font-size:18px; font-weight:700; margin-bottom:12px; }
+  .pin-list { font-size:13px; color:var(--sub); }
+  .pin-list li { padding:4px 0; list-style:none; }
+  .pin-list li::before { content:"📍 "; }
+  section { padding:60px 0; }
+  .stories { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; max-width:840px; margin:0 auto; }
+  .story { padding:28px; background:white; border:1px solid var(--line); border-radius:16px; border-left:4px solid var(--warm); }
+  .story h4 { font-size:18px; margin-bottom:8px; color:var(--warm); }
+  .story p { color:var(--sub); font-size:14px; }
+  footer { padding:40px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.stories{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">実家マップ</div><button class="btn">家族で始める</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1>離れて暮らす親と、<br><em>同じ地図</em>を編む。</h1>
+      <p class="lead">親が「私の好きな店」を、子が「東京の暮らし」を、それぞれ編集。お互いの暮らしの地理がぼんやり見える。帰省したら、親の馴染みの店を子が訪れる。</p>
+      <button class="btn" style="padding:14px 28px;">親と一緒に始める</button>
+    </div>
+    <div class="split-map">
+      <div class="map-row">
+        <div class="mini-map mama">
+          <div class="mm-label">FROM 母 · 長野市</div>
+          <div class="mm-title">母の馴染み</div>
+          <ul class="pin-list">
+            <li>米屋の田中さん</li>
+            <li>朝の喫茶店「はな」</li>
+            <li>30 年通う美容室</li>
+            <li>善光寺の馴染み茶屋</li>
+          </ul>
+        </div>
+        <div class="mini-map me">
+          <div class="mm-label">FROM 自分 · 豊橋市</div>
+          <div class="mm-title">私の暮らし</div>
+          <ul class="pin-list">
+            <li>毎朝のドトール</li>
+            <li>夕食の小さな焼肉</li>
+            <li>休日の散歩道</li>
+            <li>お気に入りの本屋</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <h2 style="text-align:center;font-size:32px;margin-bottom:40px;">こんな使い方</h2>
+  <div class="stories">
+    <div class="story"><h4>帰省したら親の店を巡る</h4><p>母が 30 年通った美容室、父が好きな蕎麦屋。馴染みの場所をなぞると、親の人生の輪郭が見える。</p></div>
+    <div class="story"><h4>東京の自分を伝える</h4><p>毎朝のカフェや帰り道。親が想像できなかった子の暮らしが、地図でぼんやり伝わる。</p></div>
+    <div class="story"><h4>世代を超えた地図帳</h4><p>30 年後、子供たちが見たときに、家族 3 代の地理が残る。</p></div>
+    <div class="story"><h4>位置の常時共有はしない</h4><p>「いる場所」じゃなく「お気に入りの場所」を共有。プライバシーは守られる。</p></div>
+  </div>
+</section>
+<footer>© 2026 実家マップ — A map between us.</footer>
+</body>
+</html>

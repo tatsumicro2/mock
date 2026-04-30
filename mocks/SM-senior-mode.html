@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>シニアモード — おじいちゃん、おばあちゃん、安心して使える。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hiragino+Sans&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(97% 0.015 75);
+    --warm: oklch(80% 0.08 70);
+    --warm-dk: oklch(50% 0.13 60);
+    --ink: oklch(20% 0.02 75);
+    --ink-sub: oklch(40% 0.02 75);
+    --green: oklch(55% 0.13 145);
+    --line: oklch(85% 0.02 75);
+    --card: oklch(100% 0 0);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.8;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0; border-bottom: 2px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 900; font-size: 24px; color: var(--warm-dk); }
+  .btn { padding: 16px 32px; border-radius: 12px; font-weight: 900; font-size: 18px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--warm-dk); color: white; }
+
+  .hero { padding: 72px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  h1 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; line-height: 1.25; margin-bottom: 24px; }
+  h1 .em { color: var(--warm-dk); }
+  .lead { font-size: 20px; color: var(--ink-sub); margin-bottom: 32px; }
+
+  .phone-mockup {
+    background: var(--card); border-radius: 28px; padding: 24px;
+    box-shadow: 0 30px 80px -30px oklch(50% 0.08 70 / 0.3);
+    border: 2px solid var(--line);
+    max-width: 380px; margin: 0 auto;
+  }
+  .pm-head { padding: 16px 0; border-bottom: 2px solid var(--line); margin-bottom: 16px; text-align: center; }
+  .pm-head h3 { font-size: 22px; font-weight: 900; }
+  .pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pm-tile {
+    aspect-ratio: 1; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; font-size: 18px; font-weight: 900;
+    border: 2px solid var(--line);
+  }
+  .pm-tile .icon { font-size: 48px; }
+  .pm-tile.line { background: oklch(75% 0.18 145); color: white; border-color: oklch(50% 0.15 145); }
+  .pm-tile.tel { background: oklch(70% 0.16 230); color: white; border-color: oklch(45% 0.13 230); }
+  .pm-tile.help { background: var(--warm-dk); color: white; border-color: var(--warm-dk); }
+  .pm-tile.cam { background: var(--warm); color: var(--ink); }
+  .pm-help-bar {
+    margin-top: 16px; padding: 16px;
+    background: oklch(95% 0.02 60); border-radius: 12px;
+    text-align: center; font-size: 16px; font-weight: 700; color: var(--warm-dk);
+    border: 2px dashed var(--warm-dk);
+  }
+
+  section { padding: 60px 0; }
+  .section-title { font-size: 36px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+  .section-lead { font-size: 18px; color: var(--ink-sub); text-align: center; margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature { background: var(--card); border-radius: 20px; padding: 32px; border: 2px solid var(--line); }
+  .feature .icon { font-size: 48px; margin-bottom: 16px; }
+  .feature h4 { font-size: 22px; margin-bottom: 12px; font-weight: 900; }
+  .feature p { font-size: 17px; color: var(--ink-sub); }
+
+  .family-block {
+    background: var(--warm-dk); color: white; border-radius: 24px;
+    padding: 60px 40px; margin: 40px 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .family-block h2 { font-size: 32px; font-weight: 900; margin-bottom: 16px; }
+  .family-block p { font-size: 17px; color: oklch(95% 0.02 70); }
+  .family-block .btn { background: white; color: var(--warm-dk); }
+
+  footer { padding: 30px 0; border-top: 2px solid var(--line); color: var(--ink-sub); font-size: 16px; text-align: center; }
+
+  @media (max-width: 800px) {
+    .hero-grid, .features, .family-block { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">🌿 シニアモード</div>
+    <button class="btn btn-primary">家族で始める</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <h1>大きな文字、<br>少ない選択肢、<br><span class="em">家族にすぐ</span>連絡。</h1>
+      <p class="lead">スマホは便利。でも文字は小さい、操作は多い、間違えると怖い。シニアモードは、よく使う 4 つに絞った、迷わない画面です。</p>
+      <button class="btn btn-primary">家族プランで始める（月 980 円）</button>
+    </div>
+    <div class="phone-mockup">
+      <div class="pm-head">
+        <h3>こんにちは 田中さん</h3>
+        <p style="font-size: 14px; color: var(--ink-sub); margin-top: 4px;">2026 年 4 月 25 日 ・ 金曜日</p>
+      </div>
+      <div class="pm-grid">
+        <div class="pm-tile line">
+          <span class="icon">💬</span>
+          家族に<br>連絡
+        </div>
+        <div class="pm-tile tel">
+          <span class="icon">📞</span>
+          電話を<br>かける
+        </div>
+        <div class="pm-tile cam">
+          <span class="icon">📷</span>
+          写真を<br>撮る
+        </div>
+        <div class="pm-tile help">
+          <span class="icon">🆘</span>
+          困った<br>ときは
+        </div>
+      </div>
+      <div class="pm-help-bar">
+        🌱 文字を大きくしたい時は「困ったときは」を押す
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">3 つの安心</h2>
+  <p class="section-lead">やさしい設計を、開発者ではなく、ご家族が決められる。</p>
+  <div class="features">
+    <div class="feature">
+      <span class="icon">👀</span>
+      <h4>文字は大きく</h4>
+      <p>初期設定で 24px。お孫さんが「もっと大きく」と設定できます。</p>
+    </div>
+    <div class="feature">
+      <span class="icon">🌐</span>
+      <h4>選択は 4 つだけ</h4>
+      <p>「連絡」「電話」「写真」「困ったとき」の 4 タイル。迷わない。</p>
+    </div>
+    <div class="feature">
+      <span class="icon">📨</span>
+      <h4>家族にヘルプ送信</h4>
+      <p>「困ったとき」を押すと、登録済みの家族にビデオで状況が届きます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="family-block">
+    <div>
+      <h2>離れていても、<br>そばにいる安心。</h2>
+      <p>ご家族のスマホには毎朝の「元気便り」が届きます。歩数や体調メモが、軽く、押し付けがましくなく。</p>
+    </div>
+    <div style="text-align: right;">
+      <button class="btn">家族プラン（4 名 / 月 980 円）</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 シニアモード — 大切な人が、安心して使えるように。
+</footer>
+
+</body>
+</html>

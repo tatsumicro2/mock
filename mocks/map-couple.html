@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Couple Map — 二人だけの思い出マップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.012 15); --ink:oklch(22% 0.04 15); --sub:oklch(48% 0.02 15); --rose:oklch(60% 0.16 18); --rose-dk:oklch(40% 0.16 15); --line:oklch(88% 0.012 15); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Klee One",serif; background:var(--bg); color:var(--ink); line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:24px 0; }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Cormorant Garamond"; font-style:italic; font-size:28px; color:var(--rose-dk); }
+  .btn { padding:12px 24px; border:1px solid var(--rose-dk); background:var(--rose-dk); color:white; font-family:inherit; cursor:pointer; border-radius:999px; }
+  .hero { padding:60px 0; text-align:center; }
+  h1 { font-family:"Cormorant Garamond"; font-size:clamp(48px,7vw,88px); font-weight:500; line-height:1.05; margin-bottom:24px; }
+  h1 em { color:var(--rose-dk); }
+  .lead { font-size:18px; color:var(--sub); max-width:540px; margin:0 auto 40px; }
+  .map { aspect-ratio:16/9; max-width:760px; margin:0 auto; background:oklch(96% 0.01 15); border-radius:24px; position:relative; box-shadow:0 30px 60px -30px oklch(40% 0.05 15 / 0.2); overflow:hidden; border:1px solid var(--line); }
+  .map svg { position:absolute; inset:0; width:100%; height:100%; }
+  .pin { position:absolute; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .pin .heart { width:24px; height:24px; background:var(--rose); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z' fill='black'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z' fill='black'/></svg>") center/contain no-repeat; }
+  .pin .lbl { background:var(--ink); color:white; padding:4px 10px; border-radius:6px; font-size:11px; font-family:"Cormorant Garamond"; font-style:italic; }
+  .p1 { top:35%; left:20%; }
+  .p2 { top:60%; left:45%; }
+  .p3 { top:30%; left:70%; }
+  .p4 { top:75%; left:80%; }
+  section { padding:60px 0; }
+  .memories { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .mem { background:white; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .mem .date { font-family:"Cormorant Garamond"; font-style:italic; color:var(--rose-dk); font-size:18px; margin-bottom:8px; }
+  .mem h4 { font-size:18px; margin-bottom:8px; }
+  .mem p { color:var(--sub); font-size:14px; }
+  footer { padding:40px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; font-family:"Cormorant Garamond"; font-style:italic; }
+  @media (max-width:800px){ .memories{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">Couple Map</div><button class="btn">二人で始める</button></div></header>
+<section class="hero">
+  <div class="container">
+    <h1>あの場所、<br><em>覚えてる？</em></h1>
+    <p class="lead">初デートのカフェ、プロポーズした公園、よく行った定食屋。二人だけで編集する地図に、恋の地理を残していく。</p>
+    <div class="map">
+      <svg viewBox="0 0 760 420" preserveAspectRatio="none">
+        <path d="M0,200 Q200,180 380,210 T760,180" stroke="oklch(80% 0.02 15)" stroke-width="2" fill="none"/>
+        <path d="M150,0 Q170,210 200,420" stroke="oklch(80% 0.02 15)" stroke-width="1.5" fill="none"/>
+        <path d="M540,0 Q560,210 580,420" stroke="oklch(80% 0.02 15)" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="pin p1"><div class="heart"></div><div class="lbl">初デートのカフェ</div></div>
+      <div class="pin p2"><div class="heart"></div><div class="lbl">桜並木</div></div>
+      <div class="pin p3"><div class="heart"></div><div class="lbl">プロポーズの夜</div></div>
+      <div class="pin p4"><div class="heart"></div><div class="lbl">よく行った定食屋</div></div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <h2 style="font-family:'Cormorant Garamond';font-style:italic;font-size:40px;text-align:center;margin-bottom:40px;font-weight:500;">二人の思い出</h2>
+  <div class="memories">
+    <div class="mem"><div class="date">2024.03.18</div><h4>初デートのカフェ</h4><p>豊橋駅前の小さな喫茶店。緊張して頼んだコーヒーが冷めるまで話してた。</p></div>
+    <div class="mem"><div class="date">2025.04.05</div><h4>桜並木</h4><p>満開の中、手をつないで歩いた。風が吹いて花びらが二人の上に。</p></div>
+    <div class="mem"><div class="date">2026.01.07</div><h4>プロポーズの夜</h4><p>イルミネーションの公園で、緊張で声が震えた。返事は yes。</p></div>
+  </div>
+</section>
+<footer>© 2026 Couple Map — Two of us, mapped.</footer>
+</body>
+</html>

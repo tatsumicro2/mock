@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Honne Match — 業者ゼロ。本気の人だけ。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(98% 0.005 350);
+    --plum: oklch(35% 0.16 350);
+    --plum-2: oklch(50% 0.18 355);
+    --rose: oklch(72% 0.13 15);
+    --ink: oklch(20% 0.03 350);
+    --ink-sub: oklch(45% 0.02 350);
+    --line: oklch(88% 0.01 350);
+    --card: white;
+    --good: oklch(55% 0.14 145);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Outfit", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 22px 0; }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; color: var(--plum); }
+  .logo-mark { width: 36px; height: 36px; border-radius: 50%; background: var(--plum); color: white; display: grid; place-items: center; }
+  .btn { padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--plum); color: white; }
+
+  .hero { padding: 60px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+  .verified-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: color-mix(in oklch, var(--good) 12%, transparent);
+    color: var(--good); font-weight: 700; font-size: 13px;
+    margin-bottom: 24px; font-family: "Outfit";
+  }
+  h1 { font-size: clamp(40px, 5.2vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+  h1 em { color: var(--plum); font-style: italic; }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; max-width: 480px; }
+
+  .profile-card {
+    background: var(--card); border-radius: 24px; padding: 28px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px oklch(35% 0.1 350 / 0.25);
+    position: relative;
+  }
+  .profile-card::after {
+    content: "✓ verified"; position: absolute; top: 16px; right: 16px;
+    padding: 4px 10px; background: var(--good); color: white;
+    font-size: 11px; font-weight: 700; border-radius: 999px;
+    font-family: "Outfit";
+  }
+  .profile-pic { aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--rose), var(--plum-2)); margin-bottom: 16px; }
+  .profile-name { font-size: 22px; font-weight: 900; }
+  .profile-meta { font-size: 13px; color: var(--ink-sub); margin-bottom: 16px; }
+  .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .score-item { text-align: center; }
+  .score-item .num { font-family: "Outfit"; font-size: 24px; font-weight: 900; color: var(--plum); }
+  .score-item .label { font-size: 10px; color: var(--ink-sub); letter-spacing: 0.05em; text-transform: uppercase; }
+  .profile-bio { font-size: 14px; color: var(--ink-sub); margin-top: 8px; }
+
+  section { padding: 60px 0; }
+  .section-title { font-size: 36px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+  .section-lead { color: var(--ink-sub); text-align: center; margin-bottom: 48px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pillar { padding: 28px; background: var(--card); border-radius: 20px; border: 1px solid var(--line); }
+  .pillar .icon { font-size: 40px; margin-bottom: 16px; }
+  .pillar h4 { font-size: 20px; font-weight: 900; margin-bottom: 12px; color: var(--plum); }
+  .pillar p { font-size: 14px; color: var(--ink-sub); }
+
+  .price-block {
+    background: var(--plum); color: white; border-radius: 24px;
+    padding: 60px 40px; margin: 40px 0;
+    text-align: center;
+  }
+  .price-block h2 { font-size: 32px; margin-bottom: 12px; color: white; }
+  .price-block p { color: oklch(85% 0.06 350); margin: 16px auto 24px; max-width: 460px; }
+  .price-block .amt { font-family: "Outfit"; font-size: 56px; font-weight: 900; color: var(--rose); }
+  .price-block .amt-meta { color: oklch(80% 0.05 350); font-family: "Outfit"; }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--ink-sub); font-size: 13px; text-align: center; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">✓</span>Honne Match</div>
+    <button class="btn btn-primary">本人確認から始める</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <span class="verified-tag">✓ 公的書類 + 顔認証で 100% 本人確認</span>
+      <h1>業者、ゼロ。<br><em>本気</em>の人、だけ。</h1>
+      <p class="lead">マッチングアプリの 30% が業者・詐欺アカウント。Honne Match は本人確認 + 真剣度スコアで、本気で出会いたい人だけが残る場所。月 3,980 円、表示は減って質が増える。</p>
+      <button class="btn btn-primary" style="padding: 14px 28px;">マイナンバーカードで認証</button>
+    </div>
+    <div class="profile-card">
+      <div class="profile-pic"></div>
+      <div class="profile-name">A. 麻衣 さん</div>
+      <div class="profile-meta">29 歳 / 看護師 / 東京</div>
+      <div class="scores">
+        <div class="score-item">
+          <div class="num">98</div>
+          <div class="label">真剣度</div>
+        </div>
+        <div class="score-item">
+          <div class="num">A+</div>
+          <div class="label">本人確認</div>
+        </div>
+        <div class="score-item">
+          <div class="num">12</div>
+          <div class="label">継続月数</div>
+        </div>
+      </div>
+      <div class="profile-bio">趣味は週末の登山。年内には結婚も視野に。仕事も大事だけど、家族が増えたらまた違う景色が見えそうで。</div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">3 つの「業者ゼロ」設計</h2>
+  <p class="section-lead">写真詐欺、業者、ヤリモク、結婚詐欺。すべての元凶を、登録の入口で止めます。</p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="icon">🪪</div>
+      <h4>必ず公的書類認証</h4>
+      <p>マイナンバーカード or パスポート + 顔認証。これだけで業者の 95% が脱落。</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">📊</div>
+      <h4>真剣度スコア可視化</h4>
+      <p>滞在時間、プロフィール記入度、メッセージの一貫性を AI が継続評価。</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🛡️</div>
+      <h4>業者検知 AI</h4>
+      <p>「投資話」「LINE 誘導」「URL 送信」などの典型パターンを即検知 + 強制退会。</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="price-block">
+    <h2>料金は、業者対策のコスト。</h2>
+    <div class="amt">¥3,980<span class="amt-meta"> / 月</span></div>
+    <p>他のマッチングアプリより高い。それは、業者を排除し、24h 監視を回し、本人確認を厳格にするコスト。本気の人だけが、ここに残ります。</p>
+    <button class="btn" style="background: white; color: var(--plum);">本人確認を始める</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Honne Match — Verified. Serious. Quiet.
+</footer>
+
+</body>
+</html>

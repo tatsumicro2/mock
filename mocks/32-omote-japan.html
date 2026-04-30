@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OMOTE JAPAN — 外国人の "SUGOI" が地図になる。</title>
+<meta name="description" content="YouTube と世界中の旅行者の声から、日本人が見逃している名所を逆輸入する。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper:    oklch(98% 0.005 80);
+    --ink:      oklch(15% 0.02 260);
+    --ink-sub:  oklch(40% 0.02 260);
+    --crimson:  oklch(50% 0.22 25);
+    --indigo:   oklch(35% 0.15 260);
+    --gold:     oklch(75% 0.13 85);
+    --line:     oklch(88% 0.01 80);
+    --paper-2:  oklch(96% 0.008 80);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration: none; }
+  .serif { font-family: "Noto Serif JP", "Cormorant Garamond", serif; }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 18px; letter-spacing: 0.06em; }
+  .logo-mark {
+    width: 36px; height: 36px; background: var(--crimson); border-radius: 50%;
+    position: relative;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; inset: 8px; background: var(--paper); border-radius: 50%;
+  }
+  nav ul { display: flex; list-style: none; gap: 32px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* Hero - editorial magazine style */
+  .hero { padding: 0; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 5fr 7fr; min-height: 80vh; }
+  .hero-left {
+    padding: 80px 48px; display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid var(--line);
+  }
+  .hero-meta { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson); margin-bottom: 20px; }
+  .hero h1 {
+    font-family: "Noto Serif JP", serif; font-weight: 900;
+    font-size: clamp(44px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .hero h1 .quote { color: var(--crimson); font-style: italic; }
+  .hero-sub {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 22px; color: var(--ink-sub); margin-top: 24px; line-height: 1.5;
+  }
+  .hero-cta { margin-top: 40px; }
+  .btn {
+    padding: 14px 28px; font-weight: 700; font-size: 14px; border: none; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper); border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--crimson); }
+  .btn-ghost {
+    background: transparent; color: var(--ink); border: 1px solid var(--ink);
+    margin-left: 12px;
+  }
+
+  /* Map preview */
+  .hero-right {
+    background: var(--paper-2);
+    position: relative; overflow: hidden;
+    padding: 40px;
+  }
+  .map-card {
+    width: 100%; height: 100%; min-height: 500px;
+    background: oklch(95% 0.01 260);
+    border-radius: 4px; position: relative;
+    background-image:
+      linear-gradient(to right, oklch(88% 0.01 260) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(88% 0.01 260) 1px, transparent 1px);
+    background-size: 40px 40px;
+    box-shadow: 0 30px 60px -30px oklch(25% 0.05 260 / 0.3);
+  }
+  .map-card svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .map-pin {
+    position: absolute; transform: translate(-50%, -100%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    cursor: pointer; z-index: 2;
+  }
+  .map-pin .dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--crimson); border: 3px solid var(--paper);
+    box-shadow: 0 4px 12px oklch(0% 0 0 / 0.2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 12px oklch(0% 0 0 / 0.2), 0 0 0 0 color-mix(in oklch, var(--crimson) 40%, transparent); }
+    50% { box-shadow: 0 4px 12px oklch(0% 0 0 / 0.2), 0 0 0 12px color-mix(in oklch, var(--crimson) 0%, transparent); }
+  }
+  .map-pin .label {
+    background: var(--ink); color: var(--paper); padding: 6px 10px;
+    font-size: 11px; white-space: nowrap; border-radius: 2px;
+    font-weight: 600; letter-spacing: 0.03em;
+  }
+  .pin-1 { top: 32%; left: 28%; }
+  .pin-2 { top: 50%; left: 58%; }
+  .pin-3 { top: 68%; left: 42%; }
+  .pin-4 { top: 42%; left: 75%; }
+
+  .discovery-card {
+    position: absolute; bottom: 40px; left: 40px; right: 40px;
+    background: var(--paper); padding: 20px 24px; border-radius: 4px;
+    box-shadow: 0 20px 40px -20px oklch(25% 0.05 260 / 0.3);
+    display: flex; gap: 20px; align-items: center;
+  }
+  .discovery-card .thumb {
+    width: 80px; height: 80px; background: linear-gradient(135deg, var(--crimson), var(--gold));
+    border-radius: 2px; flex-shrink: 0; position: relative; display: grid; place-items: center; color: white; font-size: 28px;
+  }
+  .discovery-card .thumb::after {
+    content: "▶"; position: absolute; inset: 0; display: grid; place-items: center;
+    background: oklch(0% 0 0 / 0.3); color: white; font-size: 20px;
+  }
+  .discovery-card .body h4 { font-family: "Noto Serif JP"; font-size: 17px; margin-bottom: 4px; }
+  .discovery-card .body p { font-size: 13px; color: var(--ink-sub); font-style: italic; }
+  .discovery-card .body .src { font-size: 11px; color: var(--crimson); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px; }
+
+  /* Section */
+  section { padding: 96px 0; }
+  h2.display {
+    font-family: "Noto Serif JP"; font-weight: 900;
+    font-size: clamp(36px, 4vw, 56px); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .section-kicker { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; display: block; }
+
+  /* How it works - 3 column with numbers */
+  .how {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+    margin-top: 64px;
+  }
+  .how-item { position: relative; padding-top: 40px; border-top: 2px solid var(--ink); }
+  .how-item .num {
+    position: absolute; top: -18px; background: var(--paper); padding-right: 12px;
+    font-family: "Cormorant Garamond"; font-style: italic; font-size: 22px;
+    color: var(--crimson);
+  }
+  .how-item h3 { font-family: "Noto Serif JP"; font-size: 26px; margin-bottom: 16px; font-weight: 700; }
+  .how-item p { color: var(--ink-sub); font-size: 15px; }
+
+  /* Discoveries feed */
+  .feed { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .discovery-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px;
+  }
+  .discovery {
+    background: var(--paper); border: 1px solid var(--line); padding: 24px;
+    transition: all .25s;
+  }
+  .discovery:hover { border-color: var(--crimson); transform: translateY(-4px); }
+  .discovery.featured { grid-row: span 2; display: flex; flex-direction: column; }
+  .discovery .img {
+    aspect-ratio: 16/9; border-radius: 2px; margin-bottom: 16px;
+    background-size: cover; background-position: center;
+  }
+  .discovery.featured .img { flex: 1; }
+  .discovery .img.i1 { background: linear-gradient(135deg, oklch(60% 0.15 260), oklch(40% 0.15 350)); }
+  .discovery .img.i2 { background: linear-gradient(135deg, oklch(70% 0.15 30), oklch(55% 0.2 60)); }
+  .discovery .img.i3 { background: linear-gradient(135deg, oklch(55% 0.15 150), oklch(35% 0.15 200)); }
+  .discovery .img.i4 { background: linear-gradient(135deg, oklch(50% 0.18 25), oklch(70% 0.12 85)); }
+  .discovery .loc { font-size: 12px; color: var(--crimson); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .discovery h4 { font-family: "Noto Serif JP"; font-size: 20px; margin-bottom: 10px; line-height: 1.3; }
+  .discovery.featured h4 { font-size: 28px; }
+  .discovery .quote {
+    font-family: "Cormorant Garamond"; font-style: italic; font-size: 16px;
+    color: var(--ink-sub); border-left: 2px solid var(--crimson); padding-left: 12px; margin: 12px 0;
+  }
+  .discovery .meta { font-size: 12px; color: var(--ink-sub); display: flex; gap: 12px; margin-top: 12px; }
+
+  /* Stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+    padding: 64px 0; border-top: 1px solid var(--line);
+  }
+  .stat .num {
+    font-family: "Cormorant Garamond"; font-weight: 600; font-style: italic;
+    font-size: 64px; line-height: 1; color: var(--crimson);
+  }
+  .stat .label { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-sub); margin-top: 8px; }
+
+  /* Pricing */
+  .pricing { background: var(--ink); color: var(--paper); }
+  .pricing h2 { color: var(--paper); }
+  .pricing .section-kicker { color: var(--gold); }
+  .price-tiers {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
+    margin-top: 48px; background: oklch(22% 0.02 260);
+    border: 1px solid oklch(22% 0.02 260);
+  }
+  .tier { background: var(--ink); padding: 40px; }
+  .tier h3 { font-family: "Noto Serif JP"; font-size: 22px; margin-bottom: 8px; }
+  .tier .amt { font-family: "Cormorant Garamond"; font-style: italic; font-size: 48px; margin: 20px 0; }
+  .tier ul { list-style: none; }
+  .tier li { padding: 8px 0; font-size: 14px; color: oklch(80% 0.02 260); border-bottom: 1px dashed oklch(25% 0.02 260); }
+  .tier.featured { background: oklch(20% 0.04 260); }
+  .tier.featured h3 { color: var(--gold); }
+
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--line); }
+  footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--ink-sub); font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--line); padding: 48px 24px; }
+    .how { grid-template-columns: 1fr; gap: 32px; }
+    .discovery-grid { grid-template-columns: 1fr; }
+    .discovery.featured { grid-row: auto; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .price-tiers { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      <span>OMOTE JAPAN</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#how">仕組み</a></li>
+        <li><a href="#feed">今週の発見</a></li>
+        <li><a href="#price">料金</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-primary">ウェイトリスト</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div>
+        <div class="hero-meta">Issue 001 · Spring 2026</div>
+        <h1>外国人の <span class="quote">"SUGOI"</span><br>が、地図に<br>なる。</h1>
+        <p class="hero-sub">
+          A crowdsourced cartography<br>
+          of what foreigners love about Japan —<br>
+          re-imported for the people who live here.
+        </p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-primary">ウェイトリスト登録</button>
+        <a href="#how" class="btn btn-ghost">仕組みを見る</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="map-card">
+        <svg viewBox="0 0 600 500" preserveAspectRatio="none">
+          <path d="M0,250 Q150,230 300,260 T600,220" stroke="oklch(75% 0.02 260)" stroke-width="2" fill="none"/>
+          <path d="M100,0 Q120,250 90,500" stroke="oklch(78% 0.02 260)" stroke-width="1.5" fill="none"/>
+          <path d="M400,0 Q380,250 420,500" stroke="oklch(78% 0.02 260)" stroke-width="1.5" fill="none"/>
+          <path d="M0,100 L600,120" stroke="oklch(80% 0.02 260)" stroke-width="1" fill="none"/>
+          <path d="M0,380 L600,400" stroke="oklch(80% 0.02 260)" stroke-width="1" fill="none"/>
+        </svg>
+        <div class="map-pin pin-1">
+          <span class="dot"></span>
+          <span class="label">金沢 · 蕎麦</span>
+        </div>
+        <div class="map-pin pin-2">
+          <span class="dot"></span>
+          <span class="label">尾道 · 坂道</span>
+        </div>
+        <div class="map-pin pin-3">
+          <span class="dot"></span>
+          <span class="label">松本 · 路地</span>
+        </div>
+        <div class="map-pin pin-4">
+          <span class="dot"></span>
+          <span class="label">銚子 · 漁港</span>
+        </div>
+        <div class="discovery-card">
+          <div class="thumb">🎬</div>
+          <div class="body">
+            <h4>長野 · 戸隠の小さな蕎麦屋</h4>
+            <p>"Best soba of my life. I almost cried."</p>
+            <div class="src">▶ @traveler_kyle / YouTube · 12.4K views</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="container">
+  <span class="section-kicker">How it works</span>
+  <h2 class="display">海外の感動を、<br>日本人に逆輸入する。</h2>
+  <p style="max-width: 640px; font-size: 17px; color: var(--ink-sub);">
+    YouTube / Reddit / ブログから、外国人旅行者が本気で感動した場所を抽出。AI が場所名を特定し、動画の該当秒数から再生できるようにピン留めします。
+  </p>
+  <div class="how">
+    <div class="how-item">
+      <span class="num serif">i.</span>
+      <h3>Listen</h3>
+      <p>日本を旅した外国人 YouTuber の動画から、場所・感動・固有名詞を Claude Haiku が抽出。毎週 200〜300 の発見を追加します。</p>
+    </div>
+    <div class="how-item">
+      <span class="num serif">ii.</span>
+      <h3>Place</h3>
+      <p>Google Maps Geocoding で正確な位置にピン留め。動画のタイムスタンプと紐づけ、該当シーンから視聴できます。</p>
+    </div>
+    <div class="how-item">
+      <span class="num serif">iii.</span>
+      <h3>Discover</h3>
+      <p>あなたの現在地や目的地の周辺で、外国人が絶賛した場所を地図で探索。訪問したら追体験の動画を開いて確認。</p>
+    </div>
+  </div>
+</section>
+
+<section id="feed" class="feed">
+  <div class="container">
+    <span class="section-kicker">This week's discoveries</span>
+    <h2 class="display">今週、世界が<br>日本のここに驚いた。</h2>
+    <div class="discovery-grid" style="margin-top: 64px;">
+      <article class="discovery featured">
+        <div class="img i1"></div>
+        <div class="loc">Nagano · 長野県戸隠</div>
+        <h4>山の奥、300 年続く蕎麦屋</h4>
+        <p class="quote">"I've eaten soba my whole life. Nothing prepared me for this. The water, the texture, the silence." — Kyle Travels</p>
+        <div class="meta"><span>YouTube · 12.4K views</span><span>4 月 18 日</span></div>
+      </article>
+      <article class="discovery">
+        <div class="img i2"></div>
+        <div class="loc">Onomichi · 広島</div>
+        <h4>尾道の猫階段</h4>
+        <p class="quote">"Every corner was a painting." — Reddit r/JapanTravel</p>
+      </article>
+      <article class="discovery">
+        <div class="img i3"></div>
+        <div class="loc">Choshi · 千葉</div>
+        <h4>朝 5 時の漁港食堂</h4>
+        <p class="quote">"Fish caught 2 hours ago, cooked by the fisherman's wife."</p>
+      </article>
+      <article class="discovery">
+        <div class="img i4"></div>
+        <div class="loc">Matsumoto · 長野</div>
+        <h4>駅裏の古道具屋</h4>
+        <p class="quote">"Not on any map. The owner told me stories for 3 hours."</p>
+      </article>
+      <article class="discovery">
+        <div class="img i1" style="background: linear-gradient(135deg, oklch(45% 0.15 240), oklch(30% 0.2 280));"></div>
+        <div class="loc">Toyohashi · 愛知</div>
+        <h4>夜の路面電車</h4>
+        <p class="quote">"A time capsule on rails." — Travel blog</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="stats">
+    <div class="stat">
+      <div class="num serif">14,200+</div>
+      <div class="label">収集済みの発見</div>
+    </div>
+    <div class="stat">
+      <div class="num serif">47</div>
+      <div class="label">カバーする都道府県</div>
+    </div>
+    <div class="stat">
+      <div class="num serif">∞</div>
+      <div class="label">翻訳される言語</div>
+    </div>
+    <div class="stat">
+      <div class="num serif">¥0</div>
+      <div class="label">始める費用</div>
+    </div>
+  </div>
+</section>
+
+<section id="price" class="pricing">
+  <div class="container">
+    <span class="section-kicker">Pricing</span>
+    <h2 class="display">発見を、手元に。</h2>
+    <div class="price-tiers">
+      <div class="tier">
+        <h3>Free</h3>
+        <div class="amt">¥0</div>
+        <ul>
+          <li>都道府県 1 つ閲覧</li>
+          <li>週 10 件までピン閲覧</li>
+          <li>コミュニティ投稿</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <h3>Traveler</h3>
+        <div class="amt">¥580 / 月</div>
+        <ul>
+          <li>全国閲覧、検索保存</li>
+          <li>動画タイムスタンプ無制限</li>
+          <li>オフライン地図</li>
+          <li>多言語コメント自動翻訳</li>
+          <li>お気に入り発見のエクスポート</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>地域 B2B</h3>
+        <div class="amt">¥30,000 / 月</div>
+        <ul>
+          <li>観光協会ダッシュボード</li>
+          <li>地域タグ編集権限</li>
+          <li>月次レポート</li>
+          <li>優先掲載枠</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="serif" style="font-style: italic;">OMOTE JAPAN — published from 豊橋</div>
+    <div>© 2026 · Cartography of admiration</div>
+  </div>
+</footer>
+
+</body>
+</html>

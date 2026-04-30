@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Travel Stats — 1 ヶ月の移動を可視化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.005 145); --ink:oklch(20% 0.04 145); --sub:oklch(45% 0.02 145); --green:oklch(50% 0.15 145); --green-dk:oklch(30% 0.13 145); --line:oklch(88% 0.01 145); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans JP","Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Inter"; font-weight:900; font-size:22px; color:var(--green-dk); }
+  .btn { padding:12px 24px; border-radius:6px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--green-dk); color:white; font-family:inherit; }
+  .hero { padding:60px 0 40px; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
+  h1 { font-size:clamp(38px,5vw,56px); font-weight:900; line-height:1.15; margin-bottom:24px; letter-spacing:-0.02em; }
+  h1 em { color:var(--green); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .dash { background:white; border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .dash-head { font-family:"JetBrains Mono"; font-size:11px; letter-spacing:0.2em; color:var(--sub); text-transform:uppercase; margin-bottom:8px; }
+  .big { font-family:"Inter"; font-size:48px; font-weight:900; color:var(--green-dk); line-height:1; }
+  .big small { font-size:18px; color:var(--sub); margin-left:6px; }
+  .meta { font-size:12px; color:var(--sub); margin-top:6px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+  .breakdown { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .br-item { padding:14px; background:oklch(96% 0.02 145); border-radius:10px; }
+  .br-item .lbl { font-family:"JetBrains Mono"; font-size:10px; letter-spacing:0.15em; color:var(--sub); text-transform:uppercase; }
+  .br-item .num { font-family:"Inter"; font-size:24px; font-weight:900; margin-top:4px; }
+  .br-item .num small { font-size:11px; color:var(--sub); }
+  section { padding:60px 0; }
+  .compare { padding:32px; background:var(--green-dk); color:white; border-radius:16px; max-width:760px; margin:0 auto; }
+  .compare h3 { font-size:24px; margin-bottom:24px; }
+  .you-vs { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .you-vs > div { padding:20px; background:oklch(40% 0.10 145); border-radius:12px; }
+  .you-vs .who { font-family:"JetBrains Mono"; font-size:11px; letter-spacing:0.15em; color:oklch(85% 0.05 145); text-transform:uppercase; margin-bottom:8px; }
+  .you-vs .stat { font-family:"Inter"; font-size:32px; font-weight:900; }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.breakdown,.you-vs{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">Travel Stats</div><button class="btn">無料で診断</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1>あなたの 1 ヶ月、<br><em>地球</em>を何 km？</h1>
+      <p class="lead">通勤・出張・買い物・旅行。1 ヶ月の移動距離・CO2 排出量・コストを可視化。家族と比較、年間で振り返り、サステナな選択を意識する。</p>
+      <button class="btn" style="padding:14px 28px;">月次レポートを作る</button>
+    </div>
+    <div class="dash">
+      <div class="dash-head">2026 APRIL</div>
+      <div class="big">487<small>km</small></div>
+      <div class="meta">1 日平均 16.2 km · 主な手段: 電車 (62%), 徒歩 (28%), 車 (10%)</div>
+      <div class="breakdown">
+        <div class="br-item"><div class="lbl">CO2</div><div class="num">12.4<small> kg</small></div></div>
+        <div class="br-item"><div class="lbl">交通費</div><div class="num">¥18,200</div></div>
+        <div class="br-item"><div class="lbl">移動時間</div><div class="num">28<small>h 12m</small></div></div>
+        <div class="br-item"><div class="lbl">徒歩 km</div><div class="num">136<small>km</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="compare">
+    <h3>家族・友達と比較</h3>
+    <div class="you-vs">
+      <div>
+        <div class="who">YOU</div>
+        <div class="stat">487 km</div>
+        <p style="font-size:12px; color:oklch(85% 0.05 145); margin-top:4px;">CO2 12.4 kg · ¥18,200</p>
+      </div>
+      <div>
+        <div class="who">パートナー</div>
+        <div class="stat">312 km</div>
+        <p style="font-size:12px; color:oklch(85% 0.05 145); margin-top:4px;">CO2 6.8 kg · ¥10,400</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Travel Stats — Your month in motion.</footer>
+</body>
+</html>

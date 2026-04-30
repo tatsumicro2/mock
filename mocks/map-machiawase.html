@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Machiawase — 待ち合わせ前 30 分だけの位置共有</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.01 250); --ink:oklch(20% 0.03 250); --sub:oklch(45% 0.02 250); --blue:oklch(55% 0.18 245); --line:oklch(88% 0.01 250); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-weight:900; font-size:22px; color:var(--blue); }
+  .btn { padding:12px 24px; border-radius:6px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--blue); color:white; font-family:inherit; }
+  .hero { padding:80px 0 40px; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; }
+  h1 { font-size:clamp(38px,5vw,58px); font-weight:900; line-height:1.15; margin-bottom:24px; }
+  h1 em { color:var(--blue); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .clock { background:var(--ink); color:white; border-radius:24px; padding:48px; text-align:center; }
+  .clock .label { font-family:"JetBrains Mono"; font-size:11px; letter-spacing:0.2em; color:var(--blue); text-transform:uppercase; margin-bottom:16px; }
+  .clock .countdown { font-family:"JetBrains Mono"; font-size:64px; font-weight:700; line-height:1; letter-spacing:-0.02em; }
+  .clock .countdown small { font-size:24px; color:oklch(70% 0.05 250); }
+  .clock .meta { font-size:13px; color:oklch(75% 0.05 250); margin-top:24px; padding-top:16px; border-top:1px solid oklch(28% 0.04 250); }
+  .clock .meta b { color:white; }
+  section { padding:60px 0; }
+  .timeline { position:relative; padding-left:40px; }
+  .timeline::before { content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:var(--line); }
+  .step { position:relative; margin-bottom:32px; }
+  .step::before { content:""; position:absolute; left:-32px; top:8px; width:10px; height:10px; border-radius:50%; background:var(--blue); }
+  .step h4 { font-size:18px; margin-bottom:6px; }
+  .step p { color:var(--sub); font-size:14px; }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">Machiawase</div><button class="btn">アプリを開く</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1>待ち合わせ <em>30 分前</em> から、<br>合流まで <em>だけ</em>。</h1>
+      <p class="lead">普段の位置情報は誰にも見せない。約束した時間の 30 分前に自動 ON、合流したら自動 OFF。プライバシー疲れを起こさない、新しい位置共有。</p>
+      <button class="btn" style="padding:14px 28px;">最初の待ち合わせを設定</button>
+    </div>
+    <div class="clock">
+      <div class="label">NEXT MEETUP</div>
+      <div class="countdown">00:14<small>:23</small></div>
+      <div class="meta">
+        <p style="margin-bottom:8px;"><b>渋谷スクランブル</b> · 19:00</p>
+        共有開始まで 14 分 · 自動 OFF: 合流時
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <h2 style="font-size:32px;font-weight:900;margin-bottom:32px;">流れ</h2>
+  <div class="timeline">
+    <div class="step"><h4>① 待ち合わせを登録</h4><p>場所と時間、参加者を選ぶだけ。</p></div>
+    <div class="step"><h4>② 30 分前に自動 ON</h4><p>位置情報が参加者に共有される。バッテリー消費は最小限。</p></div>
+    <div class="step"><h4>③ 合流したら自動 OFF</h4><p>半径 50m 以内に入って 5 分経過で OFF。記憶も消える。</p></div>
+  </div>
+</section>
+<footer>© 2026 Machiawase — On only when needed.</footer>
+</body>
+</html>

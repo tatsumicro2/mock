@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day Trace — 1 日の足跡を 1 枚絵に</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(96% 0.005 80); --ink:oklch(18% 0.02 60); --sub:oklch(45% 0.02 60); --sumi:oklch(28% 0.02 60); --line:oklch(85% 0.01 80); --paper:oklch(99% 0.005 80); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans JP","Space Grotesk",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:0.04; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:24px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Space Grotesk"; font-weight:700; font-size:22px; letter-spacing:0.2em; }
+  .btn { padding:12px 24px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); font-family:inherit; cursor:pointer; }
+  .hero { padding:80px 0; text-align:center; }
+  .kicker { font-family:"Space Grotesk"; font-size:11px; letter-spacing:0.3em; color:var(--sub); text-transform:uppercase; margin-bottom:24px; }
+  h1 { font-size:clamp(40px,5.5vw,64px); font-weight:900; line-height:1.1; margin-bottom:24px; letter-spacing:-0.02em; }
+  .lead { font-size:18px; color:var(--sub); max-width:520px; margin:0 auto 48px; }
+  .canvas { aspect-ratio:1; max-width:540px; margin:48px auto 0; background:var(--paper); border:1px solid var(--line); padding:32px; position:relative; box-shadow:0 30px 60px -30px oklch(20% 0.05 60 / 0.2); }
+  .canvas svg { width:100%; height:100%; }
+  .canvas .meta { position:absolute; left:32px; top:32px; font-family:"Space Grotesk"; font-size:11px; letter-spacing:0.15em; color:var(--sub); text-transform:uppercase; }
+  .canvas .meta b { color:var(--ink); display:block; font-size:13px; margin-top:2px; letter-spacing:0; text-transform:none; font-family:"Noto Sans JP"; font-weight:700; }
+  .canvas .stamp { position:absolute; right:32px; bottom:32px; padding:8px 12px; border:1px solid var(--ink); font-family:"Space Grotesk"; font-size:10px; letter-spacing:0.15em; }
+  section { padding:60px 0; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:32px; background:var(--paper); border:1px solid var(--line); }
+  .stat { text-align:center; }
+  .stat .num { font-family:"Space Grotesk"; font-size:28px; font-weight:700; }
+  .stat .lbl { font-family:"Space Grotesk"; font-size:11px; letter-spacing:0.15em; color:var(--sub); text-transform:uppercase; margin-top:4px; }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; font-family:"Space Grotesk"; letter-spacing:0.1em; }
+  @media (max-width:800px){ .stats{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">DAY · TRACE</div><button class="btn">ダウンロード</button></div></header>
+<section class="hero">
+  <div class="container">
+    <div class="kicker">Today, in one image</div>
+    <h1>1 日の足跡を、<br>1 枚の絵に。</h1>
+    <p class="lead">朝の散歩、通勤、ランチ、夜のジム。GPS 軌跡を美術品レベルのビジュアルに変換。週末に印刷して飾る、SNS でシェアする、月末に振り返る。</p>
+    <div class="canvas">
+      <div class="meta">2026.04.27<b>豊橋 — 8.4km</b></div>
+      <svg viewBox="0 0 400 400" preserveAspectRatio="none">
+        <path d="M80,320 Q120,290 100,250 L130,200 Q170,170 200,180 L240,160 Q280,180 320,150 L300,100 Q260,80 240,90 L200,120 Q170,140 140,130 L100,160 Q80,200 90,240 L80,320 Z" stroke="var(--sumi)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        <circle cx="80" cy="320" r="6" fill="var(--sumi)"/>
+        <circle cx="320" cy="150" r="4" fill="var(--sumi)"/>
+        <circle cx="200" cy="180" r="3" fill="var(--sumi)"/>
+        <text x="86" y="338" font-family="Space Grotesk" font-size="9" fill="var(--sumi)">START 07:12</text>
+        <text x="290" y="142" font-family="Space Grotesk" font-size="9" fill="var(--sumi)">PEAK 12:40</text>
+      </svg>
+      <div class="stamp">VOL.001</div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="stats">
+    <div class="stat"><div class="num">8.4<span style="font-size:14px;">km</span></div><div class="lbl">total walked</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">stops</div></div>
+    <div class="stat"><div class="num">2:14</div><div class="lbl">moving time</div></div>
+    <div class="stat"><div class="num">12,300</div><div class="lbl">steps</div></div>
+  </div>
+</section>
+<footer>© 2026 DAY TRACE — A drawing made by your day.</footer>
+</body>
+</html>

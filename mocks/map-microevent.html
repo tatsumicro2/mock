@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MicroEvent — 半径 500m の今</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.012 50); --ink:oklch(20% 0.04 40); --sub:oklch(45% 0.02 40); --orange:oklch(72% 0.18 50); --orange-dk:oklch(45% 0.18 45); --line:oklch(86% 0.012 50); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans JP","Outfit",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Outfit"; font-weight:900; font-size:24px; color:var(--orange-dk); }
+  .btn { padding:12px 24px; border-radius:999px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--orange-dk); color:white; font-family:inherit; }
+  .hero { padding:60px 0 40px; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
+  h1 { font-size:clamp(38px,5vw,58px); font-weight:900; line-height:1.15; margin-bottom:24px; letter-spacing:-0.02em; }
+  h1 em { color:var(--orange); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .feed { background:white; border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .feed-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:12px; }
+  .feed-head h4 { font-size:16px; }
+  .pulse-dot { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; background:color-mix(in oklch, var(--orange) 15%, white); color:var(--orange-dk); font-size:11px; font-weight:700; border-radius:999px; }
+  .pulse-dot::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--orange); animation:pulse 2s infinite; }
+  @keyframes pulse { 50%{opacity:0.3;} }
+  .event-row { display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed var(--line); }
+  .event-row:last-child { border:none; }
+  .event-row .ic { width:40px; height:40px; border-radius:10px; background:color-mix(in oklch, var(--orange) 12%, white); display:grid; place-items:center; font-size:20px; flex-shrink:0; }
+  .event-row .body h5 { font-size:14px; font-weight:700; margin-bottom:2px; }
+  .event-row .body p { font-size:12px; color:var(--sub); }
+  .event-row .body .meta { font-size:11px; color:var(--orange-dk); margin-top:4px; font-weight:700; }
+  section { padding:60px 0; }
+  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .feat { padding:24px; background:white; border:1px solid var(--line); border-radius:16px; }
+  .feat .icon { font-size:32px; margin-bottom:12px; }
+  .feat h4 { font-size:16px; margin-bottom:6px; }
+  .feat p { font-size:13px; color:var(--sub); }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.features{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">MicroEvent</div><button class="btn">通知を ON</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1><em>半径 500m</em>で、<br>今この瞬間。</h1>
+      <p class="lead">公園で犬の集まり、商店街の特売、神社のお祭り、川辺の花火。半径 500m に発生中のマイクロイベントを通知。徒歩圏内で偶然に出会う設計。</p>
+      <button class="btn" style="padding:14px 28px;">今日の通知を見る</button>
+    </div>
+    <div class="feed">
+      <div class="feed-head">
+        <h4>📍 豊橋駅周辺</h4>
+        <span class="pulse-dot">LIVE 4 件</span>
+      </div>
+      <div class="event-row">
+        <div class="ic">🐕</div>
+        <div class="body">
+          <h5>東口公園で犬の集まり</h5>
+          <p>20 匹以上が集合中、フリー参加</p>
+          <div class="meta">📍 220m · あと 1 時間</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="ic">🛒</div>
+        <div class="body">
+          <h5>商店街 タイムセール</h5>
+          <p>魚屋の半額、八百屋の朝市</p>
+          <div class="meta">📍 380m · あと 30 分</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="ic">⛩️</div>
+        <div class="body">
+          <h5>湊町神社の小さな祭り</h5>
+          <p>太鼓と屋台、地元の人だけ</p>
+          <div class="meta">📍 460m · 19:00 まで</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="ic">🎵</div>
+        <div class="body">
+          <h5>路上ライブ（ジャズ）</h5>
+          <p>ペデストリアンデッキ下</p>
+          <div class="meta">📍 150m · あと 20 分</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="features">
+    <div class="feat"><div class="icon">📡</div><h4>UGC 投稿</h4><p>住民が「今ここで起きてる」を 1 タップで投稿。</p></div>
+    <div class="feat"><div class="icon">🚶</div><h4>徒歩圏限定</h4><p>500m 以内だけ。車での遠征は不要、ふらっと立ち寄れる。</p></div>
+    <div class="feat"><div class="icon">⏰</div><h4>瞬間の集約</h4><p>1〜2 時間で消える情報を捕まえる。</p></div>
+  </div>
+</section>
+<footer>© 2026 MicroEvent — Around you, right now.</footer>
+</body>
+</html>

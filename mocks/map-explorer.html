@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Urban Explorer — 都市探検家ランキング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.02 110); --ink:oklch(20% 0.04 110); --sub:oklch(45% 0.02 110); --orange:oklch(70% 0.16 55); --orange-dk:oklch(50% 0.18 50); --line:oklch(86% 0.02 110); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Zen Kaku Gothic New","Outfit",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Outfit"; font-weight:900; font-size:24px; color:var(--orange-dk); }
+  .btn { padding:12px 24px; border-radius:8px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--orange-dk); color:white; font-family:inherit; }
+  .hero { padding:60px 0 40px; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; }
+  h1 { font-size:clamp(38px,5vw,58px); font-weight:900; line-height:1.15; margin-bottom:24px; letter-spacing:-0.02em; }
+  h1 em { color:var(--orange); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .rank-card { background:white; border:1px solid var(--line); border-radius:24px; padding:28px; }
+  .rank-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .level-badge { width:60px; height:60px; border-radius:16px; background:linear-gradient(135deg, var(--orange), var(--orange-dk)); color:white; display:grid; place-items:center; font-family:"Outfit"; font-size:24px; font-weight:900; box-shadow:0 8px 16px -4px oklch(50% 0.18 50 / 0.4); }
+  .rank-meta h4 { font-size:18px; }
+  .rank-meta p { font-size:12px; color:var(--sub); }
+  .progress { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin:16px 0; }
+  .progress-bar { height:100%; width:67%; background:linear-gradient(90deg, var(--orange), var(--orange-dk)); }
+  .progress-meta { display:flex; justify-content:space-between; font-family:"Outfit"; font-size:11px; color:var(--sub); margin-bottom:16px; }
+  .badges { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .badge { aspect-ratio:1; border-radius:12px; background:oklch(94% 0.03 110); display:grid; place-items:center; font-size:24px; }
+  .badge.earned { background:color-mix(in oklch, var(--orange) 25%, white); }
+  .badge.rare { background:color-mix(in oklch, oklch(60% 0.20 350) 25%, white); }
+  section { padding:60px 0; }
+  .lb { background:white; border:1px solid var(--line); border-radius:16px; overflow:hidden; max-width:600px; margin:0 auto; }
+  .lb-head { padding:16px 20px; background:var(--orange-dk); color:white; font-weight:700; }
+  .lb-row { display:grid; grid-template-columns:auto 1fr auto; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); align-items:center; }
+  .lb-row:last-child { border:none; }
+  .lb-row .pos { font-family:"Outfit"; font-size:18px; font-weight:900; color:var(--orange-dk); width:24px; }
+  .lb-row .who { font-weight:700; }
+  .lb-row .who small { display:block; color:var(--sub); font-size:11px; font-weight:400; }
+  .lb-row .pts { font-family:"Outfit"; font-weight:700; }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid{grid-template-columns:1fr;} .badges{grid-template-columns:repeat(8,1fr);} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">Urban Explorer</div><button class="btn">冒険を始める</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1>あなたは <em>町</em>の<br>何 % を知ってる？</h1>
+      <p class="lead">訪問した町・店・神社・公園をスコア化。レベルが上がる、バッジが集まる、友達と競える。歩くたびに自分の町の解像度が上がっていく。</p>
+      <button class="btn" style="padding:14px 28px;">レベル 1 から始める</button>
+    </div>
+    <div class="rank-card">
+      <div class="rank-head">
+        <div class="level-badge">L7</div>
+        <div class="rank-meta">
+          <h4>豊橋探検家 (Lv.7)</h4>
+          <p>市内 41% 制覇 · 訪問 218 か所</p>
+        </div>
+      </div>
+      <div class="progress"><div class="progress-bar"></div></div>
+      <div class="progress-meta"><span>2,820 / 4,200 XP</span><span>Lv.8 まで 1,380 XP</span></div>
+      <div class="badges">
+        <div class="badge earned">⛩️</div>
+        <div class="badge earned">☕</div>
+        <div class="badge earned">🌸</div>
+        <div class="badge earned">🏛️</div>
+        <div class="badge">🏯</div>
+        <div class="badge rare">🦉</div>
+        <div class="badge">📮</div>
+        <div class="badge">🌉</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <h2 style="text-align:center; font-size:32px; margin-bottom:32px; font-weight:900;">市内ランキング</h2>
+  <div class="lb">
+    <div class="lb-head">豊橋市 · 今月の探検家</div>
+    <div class="lb-row"><div class="pos">1</div><div class="who">あや<small>探検家 Lv.12</small></div><div class="pts">7,820 XP</div></div>
+    <div class="lb-row"><div class="pos">2</div><div class="who">けんた<small>探検家 Lv.10</small></div><div class="pts">5,440 XP</div></div>
+    <div class="lb-row" style="background:color-mix(in oklch, var(--orange) 8%, transparent);"><div class="pos">3</div><div class="who">あなた<small>豊橋探検家 Lv.7</small></div><div class="pts">2,820 XP</div></div>
+    <div class="lb-row"><div class="pos">4</div><div class="who">みき<small>探検家 Lv.6</small></div><div class="pts">1,840 XP</div></div>
+  </div>
+</section>
+<footer>© 2026 Urban Explorer — Map your city, level by level.</footer>
+</body>
+</html>

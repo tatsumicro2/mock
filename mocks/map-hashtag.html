@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hashtag Walk — #朝散歩 で繋がる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:linear-gradient(180deg, oklch(95% 0.05 80) 0%, oklch(98% 0.02 60) 100%); --bg-solid:oklch(97% 0.025 75); --ink:oklch(22% 0.04 60); --sub:oklch(48% 0.025 55); --gold:oklch(70% 0.15 70); --gold-dk:oklch(45% 0.15 60); --line:oklch(86% 0.02 70); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Zen Kaku Gothic New",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; min-height:100vh; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Outfit"; font-weight:900; font-size:24px; color:var(--gold-dk); }
+  .btn { padding:12px 24px; border-radius:999px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--gold-dk); color:white; font-family:inherit; }
+  .hero { padding:60px 0 40px; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; }
+  h1 { font-size:clamp(40px,5vw,60px); font-weight:900; line-height:1.1; margin-bottom:24px; letter-spacing:-0.02em; }
+  h1 em { color:var(--gold-dk); font-style:normal; }
+  h1 .tag { font-family:"Outfit"; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .feed { background:white; border-radius:24px; padding:24px; border:1px solid var(--line); box-shadow:0 30px 60px -30px oklch(50% 0.1 70 / 0.2); }
+  .tag-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .tag-chip { padding:6px 12px; border-radius:999px; background:color-mix(in oklch, var(--gold) 15%, white); color:var(--gold-dk); font-family:"Outfit"; font-weight:700; font-size:12px; }
+  .tag-chip.active { background:var(--gold-dk); color:white; }
+  .post { display:flex; gap:12px; padding:14px 0; border-bottom:1px dashed var(--line); }
+  .post:last-child { border:none; }
+  .post .av { width:40px; height:40px; border-radius:50%; background:var(--gold); color:white; display:grid; place-items:center; font-weight:900; font-size:13px; flex-shrink:0; }
+  .post .body { flex:1; }
+  .post .body .head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
+  .post .body h5 { font-size:14px; font-weight:700; }
+  .post .body .when { font-family:"Outfit"; font-size:11px; color:var(--sub); }
+  .post .body p { font-size:13px; color:var(--sub); }
+  .post .body .loc { font-size:11px; color:var(--gold-dk); margin-top:4px; font-weight:700; }
+  section { padding:60px 0; }
+  .why { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .w-card { padding:28px; background:white; border-radius:16px; border:1px solid var(--line); }
+  .w-card .icon { font-size:36px; margin-bottom:12px; }
+  .w-card h4 { font-size:16px; margin-bottom:6px; }
+  .w-card p { font-size:13px; color:var(--sub); }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.why{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">Hashtag Walk</div><button class="btn">朝の散歩を投稿</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1><span class="tag">#朝散歩</span><br>で、<em>緩く</em>繋がる。</h1>
+      <p class="lead">「#朝散歩」「#雨の散歩」「#夕日散歩」など、ハッシュタグ別に散歩中の人たちが緩く繋がる。位置常時共有なし、テーマ別投稿だけ。</p>
+      <button class="btn" style="padding:14px 28px;">朝散歩タグに参加</button>
+    </div>
+    <div class="feed">
+      <div class="tag-row">
+        <div class="tag-chip active">#朝散歩</div>
+        <div class="tag-chip">#雨の散歩</div>
+        <div class="tag-chip">#坂道</div>
+        <div class="tag-chip">#夕日散歩</div>
+      </div>
+      <div class="post">
+        <div class="av">M</div>
+        <div class="body">
+          <div class="head"><h5>みき</h5><span class="when">3 分前</span></div>
+          <p>豊橋公園の桜、まだ咲いてた。今朝は風がない。</p>
+          <div class="loc">📍 豊橋市 豊橋公園</div>
+        </div>
+      </div>
+      <div class="post">
+        <div class="av" style="background:oklch(60% 0.13 145);">A</div>
+        <div class="body">
+          <div class="head"><h5>あや</h5><span class="when">12 分前</span></div>
+          <p>松本城の堀、霧が立ち上ってた。冬の終わり。</p>
+          <div class="loc">📍 松本市 松本城</div>
+        </div>
+      </div>
+      <div class="post">
+        <div class="av" style="background:oklch(55% 0.18 250);">K</div>
+        <div class="body">
+          <div class="head"><h5>けんた</h5><span class="when">28 分前</span></div>
+          <p>新宿御苑、開園と同時に。誰もいない庭園は別物。</p>
+          <div class="loc">📍 新宿区 新宿御苑</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="why">
+    <div class="w-card"><div class="icon">🌅</div><h4>テーマ別</h4><p>朝・雨・夕日・坂道など、自分のリズムでタグを選ぶ。</p></div>
+    <div class="w-card"><div class="icon">🌍</div><h4>全国の同好の士</h4><p>同じ時間帯に歩いている人と緩く繋がる。会わなくていい。</p></div>
+    <div class="w-card"><div class="icon">🔕</div><h4>位置常時共有なし</h4><p>投稿時の場所だけ。普段の位置情報はオフ。</p></div>
+  </div>
+</section>
+<footer>© 2026 Hashtag Walk — Walk together, even when alone.</footer>
+</body>
+</html>

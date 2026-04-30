@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sub Cleaner — 「払いすぎ」を、月末までに終わらせる。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(98% 0.005 150);
+    --ink: oklch(20% 0.02 150);
+    --ink-sub: oklch(45% 0.02 150);
+    --green: oklch(58% 0.15 150);
+    --green-dk: oklch(38% 0.13 150);
+    --red: oklch(60% 0.18 25);
+    --line: oklch(88% 0.01 150);
+    --card: oklch(100% 0 0);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Inter", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 20px 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 50; }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; }
+  .logo .mark {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--green), var(--green-dk));
+    display: grid; place-items: center; color: white;
+  }
+  .btn { padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+  .btn-primary { background: var(--ink); color: white; }
+
+  .hero { padding: 80px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .savings-pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: color-mix(in oklch, var(--green) 12%, transparent);
+    color: var(--green-dk); font-weight: 700; font-size: 13px; margin-bottom: 24px;
+  }
+  h1 { font-size: clamp(38px, 4.8vw, 60px); font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.02em; }
+  h1 .em { color: var(--green); }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; max-width: 480px; }
+
+  .dashboard {
+    background: var(--card); border-radius: 24px; padding: 28px;
+    box-shadow: 0 30px 80px -30px oklch(20% 0.05 150 / 0.2);
+    border: 1px solid var(--line);
+  }
+  .dash-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+  .dash-head h3 { font-size: 14px; color: var(--ink-sub); font-weight: 500; }
+  .dash-amount { font-size: 36px; font-weight: 900; color: var(--green-dk); }
+  .dash-amount .yen { font-size: 18px; color: var(--ink-sub); }
+  .sub-list { display: flex; flex-direction: column; gap: 8px; }
+  .sub-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .sub-row.flagged { background: color-mix(in oklch, var(--red) 5%, transparent); border-color: color-mix(in oklch, var(--red) 25%, var(--line)); }
+  .sub-row .left { display: flex; align-items: center; gap: 12px; }
+  .sub-row .icon { width: 32px; height: 32px; border-radius: 8px; background: var(--line); display: grid; place-items: center; font-size: 16px; }
+  .sub-row .name { font-weight: 700; font-size: 14px; }
+  .sub-row .meta { font-size: 11px; color: var(--ink-sub); }
+  .sub-row .right { display: flex; align-items: center; gap: 12px; }
+  .sub-row .price { font-weight: 700; font-size: 15px; }
+  .sub-row .cancel-btn {
+    padding: 6px 12px; background: var(--red); color: white; border: none;
+    border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .sub-row .keep-tag { font-size: 11px; color: var(--green-dk); font-weight: 700; }
+
+  section { padding: 60px 0; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature { padding: 28px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .feature .num { color: var(--green); font-weight: 900; font-size: 13px; letter-spacing: 0.1em; }
+  .feature h4 { font-size: 18px; margin: 8px 0 8px; font-weight: 700; }
+  .feature p { color: var(--ink-sub); font-size: 14px; }
+
+  .cta { background: var(--ink); color: white; border-radius: 24px; padding: 60px 40px; text-align: center; margin: 40px 0; }
+  .cta h2 { font-size: 32px; margin-bottom: 12px; font-weight: 900; }
+  .cta p { color: oklch(80% 0.02 150); margin-bottom: 24px; }
+  .cta .btn-primary { background: var(--green); }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--ink-sub); font-size: 13px; text-align: center; }
+
+  @media (max-width: 800px) {
+    .hero-grid, .features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="mark">✓</span>Sub Cleaner</div>
+    <button class="btn btn-primary">無料で始める</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <span class="savings-pill">💰 平均 月 8,400 円 節約</span>
+      <h1>「気づいたら払いすぎ」<br>を、<span class="em">月末</span>までに<br>終わらせる。</h1>
+      <p class="lead">クレカ明細から自動でサブスクを検出。要らないものに「解約」ボタンが直結。日本人の平均サブスク支出は月 2 万円超、その 4 割は使っていない。</p>
+      <button class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;">クレカ明細を読み込む（30 秒）</button>
+    </div>
+    <div class="dashboard">
+      <div class="dash-head">
+        <div>
+          <h3>今月の節約候補</h3>
+          <div class="dash-amount">8,400<span class="yen"> 円 / 月</span></div>
+        </div>
+        <span style="font-size: 11px; color: var(--ink-sub);">2026.04 月次</span>
+      </div>
+      <div class="sub-list">
+        <div class="sub-row flagged">
+          <div class="left">
+            <div class="icon">📺</div>
+            <div>
+              <div class="name">Netflix プレミアム</div>
+              <div class="meta">最終視聴: 47 日前</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="price">¥2,290</div>
+            <button class="cancel-btn">解約 →</button>
+          </div>
+        </div>
+        <div class="sub-row flagged">
+          <div class="left">
+            <div class="icon">🏋️</div>
+            <div>
+              <div class="name">フィットネス Pro</div>
+              <div class="meta">最終起動: 92 日前</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="price">¥1,980</div>
+            <button class="cancel-btn">解約 →</button>
+          </div>
+        </div>
+        <div class="sub-row flagged">
+          <div class="left">
+            <div class="icon">📰</div>
+            <div>
+              <div class="name">日経電子版</div>
+              <div class="meta">最終アクセス: 60 日前</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="price">¥4,277</div>
+            <button class="cancel-btn">解約 →</button>
+          </div>
+        </div>
+        <div class="sub-row">
+          <div class="left">
+            <div class="icon">🎵</div>
+            <div>
+              <div class="name">Spotify Premium</div>
+              <div class="meta">毎日利用 ・ 健全</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="price">¥980</div>
+            <span class="keep-tag">継続 OK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="features">
+    <div class="feature">
+      <div class="num">01 / 自動検出</div>
+      <h4>クレカ明細 1 枚で完了</h4>
+      <p>マネーフォワード API 連携。手入力ゼロで全サブスクが見える。</p>
+    </div>
+    <div class="feature">
+      <div class="num">02 / 利用率分析</div>
+      <h4>「払ってるのに使ってない」可視化</h4>
+      <p>各サービスの最終利用日を AI が推定。無駄遣いに気づく。</p>
+    </div>
+    <div class="feature">
+      <div class="num">03 / 解約 1 クリック</div>
+      <h4>解約ページに直結</h4>
+      <p>サービスごとの解約手順を最短 3 タップに。引き止め画面の罠も回避。</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="cta">
+    <h2>30 秒で、年 10 万円見つかる。</h2>
+    <p>無料診断で「払いすぎ額」を可視化。Pro は月 480 円。</p>
+    <button class="btn btn-primary">クレカ明細を読み込む</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Sub Cleaner — Less subscriptions, more life.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tegami — 月 3 通の手紙が、家族をつなぐ。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(97% 0.015 75);
+    --letter: oklch(99% 0.008 70);
+    --ink: oklch(28% 0.04 30);
+    --ink-sub: oklch(50% 0.025 30);
+    --crimson: oklch(48% 0.18 25);
+    --crimson-lt: oklch(72% 0.10 30);
+    --line: oklch(85% 0.02 70);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Klee One", "Cormorant Garamond", serif;
+    background: var(--paper); color: var(--ink); line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 25% 30%, color-mix(in oklch, var(--crimson) 4%, transparent), transparent 50%),
+      radial-gradient(circle at 75% 70%, color-mix(in oklch, var(--crimson) 3%, transparent), transparent 50%);
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; }
+  .stamp {
+    width: 36px; height: 36px; background: var(--crimson); color: white;
+    display: grid; place-items: center;
+    transform: rotate(-8deg);
+    font-family: "Cormorant Garamond"; font-style: italic;
+  }
+  .btn { padding: 12px 24px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: inherit; cursor: pointer; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+
+  .hero { padding: 80px 0 60px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 400; line-height: 1.2; margin-bottom: 24px; }
+  .hero h1 em { color: var(--crimson); font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; }
+  .lead { font-size: 18px; color: var(--ink-sub); margin-bottom: 32px; max-width: 460px; }
+
+  .letter {
+    background: var(--letter); padding: 36px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px oklch(40% 0.05 30 / 0.2), -2px -2px 0 var(--line) inset;
+    transform: rotate(-1deg);
+    position: relative;
+  }
+  .letter::before {
+    content: ""; position: absolute; top: -10px; right: 30px;
+    width: 60px; height: 70px; background: var(--crimson);
+    transform: rotate(8deg);
+    clip-path: polygon(0 10%, 80% 0, 100% 90%, 20% 100%);
+    opacity: 0.85;
+  }
+  .letter-head { display: flex; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+  .letter-head .from { font-size: 13px; color: var(--ink-sub); }
+  .letter-head .from b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+  .letter-body p { font-size: 16px; line-height: 1.95; margin-bottom: 12px; }
+  .letter-foot { margin-top: 24px; text-align: right; font-style: italic; color: var(--ink-sub); font-family: "Cormorant Garamond"; }
+
+  section { padding: 80px 0; }
+  .section-title { font-size: 40px; text-align: center; margin-bottom: 16px; font-weight: 400; }
+  .section-title em { color: var(--crimson); font-style: italic; font-family: "Cormorant Garamond"; }
+  .section-lead { color: var(--ink-sub); text-align: center; max-width: 520px; margin: 0 auto 56px; }
+
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step { text-align: center; padding: 24px; }
+  .step .num { font-family: "Cormorant Garamond"; font-style: italic; font-size: 56px; color: var(--crimson); line-height: 1; }
+  .step h4 { font-size: 22px; font-weight: 600; margin: 12px 0; }
+  .step p { font-size: 15px; color: var(--ink-sub); }
+
+  .pricing-letter {
+    background: var(--ink); color: var(--paper);
+    padding: 56px 40px; text-align: center; border-radius: 4px;
+    margin: 40px auto; max-width: 600px;
+    position: relative;
+  }
+  .pricing-letter h2 { font-size: 32px; margin-bottom: 12px; color: var(--paper); }
+  .pricing-letter .amt { font-family: "Cormorant Garamond"; font-style: italic; font-size: 64px; color: oklch(82% 0.13 75); margin: 24px 0; }
+  .pricing-letter p { color: oklch(80% 0.02 60); margin-bottom: 24px; }
+
+  footer { padding: 40px 0; border-top: 1px solid var(--line); text-align: center; color: var(--ink-sub); font-size: 13px; font-family: "Inter"; }
+
+  @media (max-width: 800px) {
+    .hero-grid, .flow { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="stamp">手</span>Tegami</div>
+    <button class="btn">月額プランへ</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <h1>月 <em>3 通</em> の手紙が、<br>家族を、つなぐ。</h1>
+      <p class="lead">月初に AI が「誰に何を書くか」を提案。あなたが整え、印刷して郵送。LINE では届かない、紙の温もりだけが届けるもの。</p>
+      <button class="btn btn-primary" style="padding: 14px 28px;">月額 980 円で始める</button>
+    </div>
+    <div class="letter">
+      <div class="letter-head">
+        <div class="from">
+          <b>母さんへ</b>
+          長野市 三輪 ・ 田中 様
+        </div>
+        <div style="text-align: right; font-size: 12px; color: var(--ink-sub);">
+          2026.04.25<br>豊橋より
+        </div>
+      </div>
+      <div class="letter-body">
+        <p>母さんへ。 急に暖かくなってきたね。 そっちの桜は、もう散っちゃった頃かな。</p>
+        <p>こっちは平日朝の散歩を始めて、桜並木の散る時期に毎日通った。「散り際の方が好き」と母さんが言ってた意味が、ようやく分かった気がする。</p>
+        <p>GW にはそっちに帰ろうと思います。 一緒に善光寺に行きましょう。</p>
+      </div>
+      <div class="letter-foot">— 健太より</div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title"><em>3 ステップ</em>で、紙の温度を届ける。</h2>
+  <p class="section-lead">毎月の習慣として、自然に続けられる設計です。</p>
+  <div class="flow">
+    <div class="step">
+      <div class="num">i.</div>
+      <h4>提案を受け取る</h4>
+      <p>月初に AI が「誰に / 何を / どんなトーン」で書くかを 3 案提示。</p>
+    </div>
+    <div class="step">
+      <div class="num">ii.</div>
+      <h4>あなたの言葉に整える</h4>
+      <p>下書きはあなたの語彙と過去の書き方を学習。微調整するだけ。</p>
+    </div>
+    <div class="step">
+      <div class="num">iii.</div>
+      <h4>印刷して郵送</h4>
+      <p>承認すると、紙の便箋に印刷して郵送。和紙風 / モダン / 季節柄を選べる。</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="pricing-letter">
+    <h2>月額プラン</h2>
+    <div class="amt">¥980 / 月</div>
+    <p>3 通の印刷郵送込み。 4 通目以降は 1 通 280 円。<br>家族プランは月 1,580 円で 6 通まで。</p>
+    <button class="btn" style="background: var(--paper); color: var(--ink); border-color: var(--paper);">無料で 1 通試す</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Tegami — A letter, when it matters most.
+</footer>
+
+</body>
+</html>

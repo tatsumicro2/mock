@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zone Meet — 半径 500m に来た時だけ通知</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(99% 0.008 200); --ink:oklch(20% 0.04 200); --sub:oklch(45% 0.03 200); --teal:oklch(60% 0.13 195); --teal-dk:oklch(40% 0.13 195); --line:oklch(88% 0.01 200); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans JP","Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Inter"; font-weight:900; font-size:22px; color:var(--teal-dk); }
+  .btn { padding:12px 24px; border-radius:8px; font-weight:700; font-size:14px; border:none; cursor:pointer; background:var(--teal-dk); color:white; font-family:inherit; }
+  .hero { padding:80px 0; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; }
+  h1 { font-size:clamp(38px,5vw,60px); font-weight:900; line-height:1.1; margin-bottom:24px; letter-spacing:-0.02em; }
+  h1 em { color:var(--teal); font-style:normal; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .radar { aspect-ratio:1; max-width:400px; margin:0 auto; position:relative; background:radial-gradient(circle at center, color-mix(in oklch, var(--teal) 8%, transparent) 0%, var(--bg) 60%); border-radius:50%; }
+  .ring { position:absolute; inset:0; border:1px solid color-mix(in oklch, var(--teal) 30%, transparent); border-radius:50%; }
+  .ring.r2 { inset:25%; }
+  .ring.r3 { inset:50%; border-color:var(--teal); }
+  .me { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:var(--teal-dk); border:3px solid white; }
+  .pulse { position:absolute; inset:50%; border-radius:50%; border:2px solid var(--teal); animation:pulse 2s infinite; opacity:0; transform:translate(-50%,-50%); }
+  @keyframes pulse { 0%{transform:translate(-50%,-50%) scale(0.5); opacity:0.8;} 100%{transform:translate(-50%,-50%) scale(2.5); opacity:0;} }
+  .friend-pin { position:absolute; width:28px; height:28px; border-radius:50%; background:white; border:3px solid var(--teal-dk); display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--teal-dk); }
+  .f1 { top:20%; left:35%; }
+  .f2 { top:62%; left:25%; }
+  .alert-card { background:white; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 12px 24px -12px oklch(20% 0.05 200 / 0.2); margin-top:24px; }
+  .alert-card .ah { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--teal-dk); font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px; }
+  section { padding:60px 0; }
+  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .feat { padding:24px; border-radius:16px; background:white; border:1px solid var(--line); }
+  .feat .icon { font-size:32px; margin-bottom:12px; }
+  .feat h4 { font-size:18px; margin-bottom:8px; }
+  .feat p { font-size:14px; color:var(--sub); }
+  footer { padding:30px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.features{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">Zone Meet</div><button class="btn">招待を待つ</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1><em>近くに来たら</em>、<br>気づける。</h1>
+      <p class="lead">友達の常時位置は要らない。500m 以内に来た時だけ通知が来て、そこから「お茶する？」が始まる。常時監視ゼロの偶然出会い設計。</p>
+      <button class="btn" style="padding:14px 28px;">アラート範囲を設定</button>
+      <div class="alert-card">
+        <div class="ah"><span style="width:8px;height:8px;border-radius:50%;background:var(--teal);"></span>NEW</div>
+        <div><b>みき</b> が 423m 圏内にいます。お茶しませんか？</div>
+      </div>
+    </div>
+    <div class="radar">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="pulse"></div>
+      <div class="me"></div>
+      <div class="friend-pin f1">M</div>
+      <div class="friend-pin f2">K</div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="features">
+    <div class="feat"><div class="icon">📡</div><h4>常時監視しない</h4><p>圏内に入った瞬間だけ通知。それ以外は完全に非表示。</p></div>
+    <div class="feat"><div class="icon">🔋</div><h4>バッテリーに優しい</h4><p>ジオフェンスを使い、GPS を常時起動しない。</p></div>
+    <div class="feat"><div class="icon">🤝</div><h4>偶然を仕組みで</h4><p>「実は近くにいたのに会えなかった」をゼロに。</p></div>
+  </div>
+</section>
+<footer>© 2026 Zone Meet — Serendipity, on demand.</footer>
+</body>
+</html>

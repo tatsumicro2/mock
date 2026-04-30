@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Time Capsule Map — 過去の街にメッセージ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(95% 0.02 75); --paper:oklch(98% 0.012 70); --ink:oklch(28% 0.04 45); --sub:oklch(50% 0.025 30); --crimson:oklch(48% 0.18 25); --line:oklch(85% 0.02 70); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Klee One",serif; background:var(--bg); color:var(--ink); line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 32px; }
+  header { padding:24px 0; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size:24px; font-weight:600; display:flex; align-items:center; gap:10px; }
+  .stamp { width:32px; height:32px; background:var(--crimson); color:white; display:grid; place-items:center; font-family:"Cormorant Garamond"; font-style:italic; transform:rotate(-8deg); }
+  .btn { padding:12px 24px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); font-family:inherit; cursor:pointer; }
+  .hero { padding:60px 0; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; }
+  h1 { font-size:clamp(42px,5.5vw,64px); font-weight:400; line-height:1.15; margin-bottom:24px; }
+  h1 em { color:var(--crimson); font-family:"Cormorant Garamond"; font-style:italic; }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .letter { background:var(--paper); padding:36px; border:1px solid var(--line); transform:rotate(-1deg); position:relative; box-shadow:0 30px 60px -30px oklch(40% 0.05 30 / 0.2); }
+  .letter::before { content:""; position:absolute; top:-10px; right:30px; width:60px; height:70px; background:var(--crimson); transform:rotate(8deg); clip-path:polygon(0 10%, 80% 0, 100% 90%, 20% 100%); opacity:0.85; }
+  .letter .place { font-size:13px; color:var(--sub); margin-bottom:8px; }
+  .letter .place b { color:var(--ink); font-size:15px; display:block; }
+  .letter .body { font-size:15px; line-height:1.85; margin:16px 0; }
+  .letter .from { font-style:italic; font-family:"Cormorant Garamond"; color:var(--sub); text-align:right; }
+  .letter .lock { display:flex; align-items:center; gap:8px; padding:8px; background:color-mix(in oklch, var(--crimson) 8%, transparent); border-radius:8px; font-size:11px; color:var(--crimson); font-weight:700; margin-top:12px; }
+  section { padding:60px 0; }
+  .ways { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .way { padding:28px; background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--crimson); }
+  .way h4 { font-size:18px; margin-bottom:8px; color:var(--crimson); }
+  .way p { font-size:14px; color:var(--sub); }
+  footer { padding:40px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; font-family:"Cormorant Garamond"; font-style:italic; }
+  @media (max-width:800px){ .grid,.ways{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo"><span class="stamp">封</span>Time Capsule Map</div><button class="btn">メッセージを残す</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1>5 年前の <em>あの場所</em>に、<br>未来の自分から、<br>手紙。</h1>
+      <p class="lead">訪れた場所にメッセージを残す。受取人を「未来の自分 1 年後」「友達」「次にここを訪れる誰か」にして、地図と時間が手紙でつながる。</p>
+      <button class="btn" style="padding:14px 28px;">最初の場所を選ぶ</button>
+    </div>
+    <div class="letter">
+      <div class="place">📍 場所<b>豊橋駅 東口</b></div>
+      <div class="body">未来の自分へ。今日、初めて豊橋に降り立った。なんとなくの直感で来た。これから何が始まるか分からない。1 年後、ここで読んでくれていますか？</div>
+      <div class="from">— 2026.04.27 過去の自分</div>
+      <div class="lock">🔒 開封予定: 2027.04.27 · 半径 100m 以内で開く</div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <h2 style="text-align:center;font-size:36px;margin-bottom:40px;font-weight:400;">使い方は <em style="font-family:'Cormorant Garamond';font-style:italic;color:var(--crimson);">3 通り</em></h2>
+  <div class="ways">
+    <div class="way"><h4>① 未来の自分へ</h4><p>1 年後の同じ日にこの場所で開封。日記とは違う、場所と紐づいた記録。</p></div>
+    <div class="way"><h4>② 大切な人へ</h4><p>家族・恋人・友達が訪れたら開封。サプライズの手紙、誕生日の場所メッセージ。</p></div>
+    <div class="way"><h4>③ 次に来る誰かへ</h4><p>匿名で、その場所を訪れる見知らぬ人へ。「ここでプロポーズしました」など。</p></div>
+  </div>
+</section>
+<footer>© 2026 Time Capsule Map — Letters that wait, in the right place.</footer>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ideas Lab — App ideas with mocks</title>
+<meta name="description" content="個人で考えた WEB サービス・アプリのアイデア集と HTML モック 31 本。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: oklch(98% 0.005 80);
+    --bg-2: oklch(96% 0.008 80);
+    --ink: oklch(15% 0.02 60);
+    --ink-sub: oklch(45% 0.02 60);
+    --line: oklch(86% 0.012 80);
+    --line-soft: oklch(92% 0.008 80);
+    --accent: oklch(50% 0.18 25);
+    --accent-soft: oklch(85% 0.05 25);
+    --paper: oklch(99% 0.005 70);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Sans JP", "Inter", -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+    background: color-mix(in oklch, var(--bg) 90%, transparent);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo {
+    font-family: "Cormorant Garamond"; font-style: italic; font-weight: 700;
+    font-size: 26px; letter-spacing: -0.01em;
+  }
+  .logo .dot { color: var(--accent); }
+  nav ul { display: flex; list-style: none; gap: 28px; font-family: "Inter"; font-size: 13px; letter-spacing: 0.04em; }
+  nav ul a { color: var(--ink-sub); transition: color .2s; }
+  nav ul a:hover { color: var(--accent); }
+  .gh-link {
+    padding: 9px 18px; border: 1px solid var(--ink); font-family: "Inter";
+    font-size: 13px; font-weight: 500;
+  }
+  .gh-link:hover { background: var(--ink); color: var(--bg); }
+
+  /* Hero */
+  .hero { padding: 120px 0 80px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: end; }
+  .kicker {
+    font-family: "Inter"; font-size: 12px; letter-spacing: 0.25em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 32px;
+  }
+  h1 {
+    font-family: "Cormorant Garamond", serif; font-weight: 500;
+    font-size: clamp(64px, 9vw, 128px); line-height: 0.95; letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-family: "Cormorant Garamond"; font-style: italic;
+    font-size: 22px; color: var(--ink-sub); margin-bottom: 32px;
+    max-width: 540px; line-height: 1.5;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .stat {
+    display: flex; flex-direction: column;
+  }
+  .stat .num {
+    font-family: "Cormorant Garamond"; font-style: italic;
+    font-size: 56px; line-height: 1; color: var(--ink);
+  }
+  .stat .lbl {
+    font-family: "Inter"; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--ink-sub); text-transform: uppercase; margin-top: 4px;
+  }
+  .hero-tag {
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 24px; transform: rotate(-1deg);
+    box-shadow: -8px 8px 0 var(--accent-soft);
+  }
+  .hero-tag .meta { font-family: "Inter"; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .hero-tag p { font-family: "Cormorant Garamond"; font-style: italic; font-size: 18px; line-height: 1.5; }
+
+  /* Filters */
+  .filters {
+    padding: 28px 0; border-bottom: 1px solid var(--line);
+    background: var(--bg-2); position: sticky; top: 65px; z-index: 40;
+    backdrop-filter: blur(8px);
+  }
+  .filters-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .filter-label {
+    font-family: "Inter"; font-size: 11px; letter-spacing: 0.2em;
+    color: var(--ink-sub); text-transform: uppercase; margin-right: 8px;
+  }
+  .chip {
+    padding: 8px 16px; border: 1px solid var(--line); background: var(--bg);
+    font-family: "Inter"; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .15s; color: var(--ink);
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .search-input {
+    margin-left: auto; padding: 8px 14px; border: 1px solid var(--line);
+    background: var(--bg); font-family: "Inter"; font-size: 13px;
+    width: 220px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  /* Mocks Grid */
+  .mocks-section { padding: 80px 0; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 48px;
+  }
+  .section-head h2 {
+    font-family: "Cormorant Garamond"; font-weight: 500;
+    font-size: 56px; letter-spacing: -0.02em;
+  }
+  .section-head .count {
+    font-family: "Inter"; font-size: 13px; color: var(--ink-sub);
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 28px 24px 24px; position: relative;
+    transition: all .25s; cursor: pointer;
+    display: flex; flex-direction: column; gap: 12px;
+    min-height: 220px;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -16px oklch(20% 0.05 60 / 0.15);
+    border-color: var(--ink);
+  }
+  .card .cat {
+    font-family: "Inter"; font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .card .cat.pain { color: oklch(48% 0.15 25); }
+  .card .cat.zenly { color: oklch(40% 0.18 245); }
+  .card .cat.map { color: oklch(40% 0.15 145); }
+  .card-icon {
+    font-size: 32px; line-height: 1;
+  }
+  .card h3 {
+    font-family: "Cormorant Garamond"; font-weight: 700;
+    font-size: 24px; line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .card p {
+    color: var(--ink-sub); font-size: 14px;
+    flex: 1;
+  }
+  .card .open-link {
+    font-family: "Inter"; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink); padding-top: 12px; border-top: 1px solid var(--line-soft);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .card:hover .open-link { color: var(--accent); }
+  .card .open-link::after { content: "→"; transition: transform .2s; }
+  .card:hover .open-link::after { transform: translateX(4px); }
+
+  /* Categories Section */
+  .categories {
+    padding: 80px 0; background: var(--bg-2); border-top: 1px solid var(--line);
+  }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .cat-item {
+    background: var(--paper); padding: 24px;
+    border: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 12px;
+    transition: all .2s;
+  }
+  .cat-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .cat-item:hover .cat-num, .cat-item:hover .cat-count { color: var(--accent-soft); }
+  .cat-num {
+    font-family: "Cormorant Garamond"; font-style: italic;
+    font-size: 28px; color: var(--accent); flex-shrink: 0;
+  }
+  .cat-name { flex: 1; font-weight: 700; font-size: 15px; }
+  .cat-count {
+    font-family: "Inter"; font-size: 11px; color: var(--ink-sub);
+    letter-spacing: 0.08em;
+  }
+
+  /* Special Section */
+  .specials { padding: 80px 0; border-top: 1px solid var(--line); }
+  .specials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .special {
+    background: var(--ink); color: var(--bg); padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .special::before {
+    content: ""; position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: var(--accent); opacity: 0.1;
+  }
+  .special .num {
+    font-family: "Cormorant Garamond"; font-style: italic;
+    font-size: 14px; color: var(--accent-soft); margin-bottom: 12px;
+  }
+  .special h4 {
+    font-family: "Cormorant Garamond"; font-weight: 500;
+    font-size: 28px; margin-bottom: 12px; line-height: 1.2;
+  }
+  .special p {
+    color: oklch(80% 0.02 60); font-size: 14px; margin-bottom: 16px;
+  }
+  .special a {
+    font-family: "Inter"; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-soft); display: inline-flex; gap: 6px;
+  }
+  .special a::after { content: "→"; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line); padding: 60px 0 40px;
+    margin-top: 80px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+  footer h5 {
+    font-family: "Inter"; font-size: 11px; letter-spacing: 0.2em;
+    color: var(--ink-sub); text-transform: uppercase; margin-bottom: 16px;
+  }
+  footer ul { list-style: none; font-size: 14px; }
+  footer ul li { padding: 6px 0; }
+  footer ul a { color: var(--ink-sub); }
+  footer ul a:hover { color: var(--accent); }
+  .footer-bottom {
+    padding-top: 32px; margin-top: 48px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; font-family: "Inter";
+    font-size: 12px; color: var(--ink-sub); flex-wrap: wrap; gap: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .filters-row { gap: 8px; }
+    .search-input { margin-left: 0; width: 100%; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Ideas<span class="dot">.</span> Lab</a>
+    <nav>
+      <ul>
+        <li><a href="#mocks">Mocks</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#specials">Specials</a></li>
+        <li><a href="https://github.com/tatsumicro2/mock">GitHub</a></li>
+      </ul>
+    </nav>
+    <a href="https://github.com/tatsumicro2/mock" class="gh-link">View on GitHub</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Personal · Work in Progress</div>
+        <h1><em>Ideas</em> for<br>apps that<br>don't exist <em>yet</em>.</h1>
+        <p class="hero-sub">friends-and-future-self project. アイデアの母集合と HTML モック、すべてを一箇所に。</p>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">191</div><div class="lbl">Ideas</div></div>
+          <div class="stat"><div class="num">31</div><div class="lbl">Mocks</div></div>
+          <div class="stat"><div class="num">13</div><div class="lbl">Genres</div></div>
+        </div>
+      </div>
+      <div class="hero-tag">
+        <div class="meta">2026 Spring</div>
+        <p>"自分たちが継続的に使うか？" を最初の問いに、6/8 の評価フレームを通った候補だけが、ここに残る。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="filters" id="mocks">
+  <div class="container filters-row">
+    <span class="filter-label">Filter</span>
+    <button class="chip active" data-filter="all">All (31)</button>
+    <button class="chip" data-filter="pain">Pain 派生 (10)</button>
+    <button class="chip" data-filter="zenly">Zenly 後継 (18)</button>
+    <button class="chip" data-filter="map">地図 深掘り (3)</button>
+    <input type="text" class="search-input" placeholder="Search…" id="search" />
+  </div>
+</div>
+
+<section class="mocks-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>The Mocks</h2>
+      <div class="count" id="count-display">Showing all 31</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>Categories</h2>
+      <div class="count">13 ジャンル · 191 ideas</div>
+    </div>
+    <div class="cat-grid">
+      <a href="ideas/01-観光-旅行.md" class="cat-item"><span class="cat-num">i</span><span class="cat-name">観光 × 旅行</span><span class="cat-count">10</span></a>
+      <a href="ideas/02-語学学習.md" class="cat-item"><span class="cat-num">ii</span><span class="cat-name">語学学習</span><span class="cat-count">10</span></a>
+      <a href="ideas/03-開発者ツール.md" class="cat-item"><span class="cat-num">iii</span><span class="cat-name">IT / 開発者向け</span><span class="cat-count">15</span></a>
+      <a href="ideas/04-情報配信-ニュースレター.md" class="cat-item"><span class="cat-num">iv</span><span class="cat-name">情報配信 / Newsletter</span><span class="cat-count">10</span></a>
+      <a href="ideas/05-AIラッパー.md" class="cat-item"><span class="cat-num">v</span><span class="cat-name">AI ラッパー</span><span class="cat-count">10</span></a>
+      <a href="ideas/06-個人生産性.md" class="cat-item"><span class="cat-num">vi</span><span class="cat-name">個人生産性</span><span class="cat-count">10</span></a>
+      <a href="ideas/07-趣味-ホビー.md" class="cat-item"><span class="cat-num">vii</span><span class="cat-name">趣味 × ホビー</span><span class="cat-count">10</span></a>
+      <a href="ideas/08-クリエイティブ.md" class="cat-item"><span class="cat-num">viii</span><span class="cat-name">クリエイティブ</span><span class="cat-count">10</span></a>
+      <a href="ideas/09-コミュニティ-マッチング.md" class="cat-item"><span class="cat-num">ix</span><span class="cat-name">コミュニティ / マッチング</span><span class="cat-count">10</span></a>
+      <a href="ideas/10-可視化-マイクロアプリ.md" class="cat-item"><span class="cat-num">x</span><span class="cat-name">可視化 / マイクロアプリ</span><span class="cat-count">5</span></a>
+      <a href="ideas/11-地図サービス.md" class="cat-item"><span class="cat-num">xi</span><span class="cat-name">地図サービス</span><span class="cat-count">40</span></a>
+      <a href="ideas/12-歩く-散歩.md" class="cat-item"><span class="cat-num">xii</span><span class="cat-name">歩く・散歩</span><span class="cat-count">20</span></a>
+      <a href="ideas/13-投資-金融.md" class="cat-item"><span class="cat-num">xiii</span><span class="cat-name">投資・金融</span><span class="cat-count">1</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="specials" id="specials">
+  <div class="container">
+    <div class="section-head">
+      <h2>Specials</h2>
+      <div class="count">深掘り 5 件</div>
+    </div>
+    <div class="specials-grid">
+      <div class="special">
+        <div class="num">— 00</div>
+        <h4>宝探し散歩 評価</h4>
+        <p>学習理論ベースの報酬設計、ペルソナ 5 層、月収益 420 万試算。</p>
+        <a href="ideas/00-宝探し散歩-評価.md">Read</a>
+      </div>
+      <div class="special">
+        <div class="num">— 30</div>
+        <h4>人々の課題 80+</h4>
+        <p>Reddit / 知恵袋 / 統計から課題を 12 セグメントに整理。</p>
+        <a href="ideas/30-人々の課題-pain-points-2026.md">Read</a>
+      </div>
+      <div class="special">
+        <div class="num">— 31</div>
+        <h4>Z 世代・α 世代の不満 60+</h4>
+        <p>Instagram / TikTok / LINE / X / Netflix 等の具体的不満。</p>
+        <a href="ideas/31-Z世代α世代-サービス不満-2026.md">Read</a>
+      </div>
+      <div class="special">
+        <div class="num">— 32</div>
+        <h4>Pain 派生 10 + Mocks</h4>
+        <p>Sub Cleaner / Yomimori / 改悪トラッカー など、空白市場 10 本。</p>
+        <a href="ideas/32-pain派生アイデア10-2026.md">Read</a>
+      </div>
+      <div class="special">
+        <div class="num">— 33</div>
+        <h4>地図 / Zenly 後継 18 + Mocks</h4>
+        <p>3-nin / 待ち合わせ限定 / Iru-Inai 他、共有地図新形 18 本。</p>
+        <a href="ideas/33-地図-Zenly後継-2026.md">Read</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>About</h5>
+        <p style="font-family: 'Cormorant Garamond'; font-style: italic; font-size: 17px; line-height: 1.6; color: var(--ink-sub);">"自分たちが使いたいか" から始める、友人と作るかもしれないアプリのアイデアラボ。</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="https://github.com/tatsumicro2/mock">Repository</a></li>
+          <li><a href="ideas/README.md">All Ideas</a></li>
+          <li><a href="mocks/README.md">All Mocks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>License</h5>
+        <ul>
+          <li>Ideas: CC0</li>
+          <li>Mock code: CC0</li>
+          <li>Free to fork / build</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 tatsumicro · Ideas Lab</span>
+      <span>Built with <a href="https://github.com/tatsumicro2/mock" style="color: var(--accent);">Markdown + HTML</a> · Hosted on GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const mocks = [
+  // Pain 派生 (10)
+  { name: "Sub Cleaner", category: "pain", summary: "サブスク棚卸し × 解約直結", url: "mocks/SC-sub-cleaner.html", icon: "💸" },
+  { name: "Yomimori 読守", category: "pain", summary: "既読を出すか選べるメッセンジャー", url: "mocks/YM-yomimori.html", icon: "📨" },
+  { name: "改悪トラッカー", category: "pain", summary: "サービス改悪を毎日検知", url: "mocks/KT-kaikaku-tracker.html", icon: "⚠️" },
+  { name: "シニアモード", category: "pain", summary: "4 タイル簡易モード", url: "mocks/SM-senior-mode.html", icon: "🌿" },
+  { name: "Compass", category: "pain", summary: "補助金リアルタイムアラート", url: "mocks/CG-compass-grant.html", icon: "🧭" },
+  { name: "OYABO", category: "pain", summary: "親子交渉スクリーンタイム", url: "mocks/OY-oyabo.html", icon: "👨‍👩‍👧" },
+  { name: "Calm Timeline", category: "pain", summary: "アルゴリズムなしテキスト SNS", url: "mocks/CT-calm-timeline.html", icon: "📜" },
+  { name: "Etsuji 越路", category: "pain", summary: "エシカル度比較 EC", url: "mocks/ET-etsuji.html", icon: "🌱" },
+  { name: "Tegami 手紙", category: "pain", summary: "月 3 通の手紙サブスク", url: "mocks/TG-tegami-ai.html", icon: "✉️" },
+  { name: "Honne Match", category: "pain", summary: "業者ゼロのマッチング", url: "mocks/HM-honne-match.html", icon: "💍" },
+
+  // Zenly 後継 (18)
+  { name: "3-nin", category: "zenly", summary: "親密 3 人だけの位置共有", url: "mocks/map-3nin.html", icon: "🫂" },
+  { name: "Machiawase 待ち合わせ", category: "zenly", summary: "30 分前から共有開始、合流で OFF", url: "mocks/map-machiawase.html", icon: "⏱️" },
+  { name: "いる・いない", category: "zenly", summary: "家族・カップル限定の最小共有", url: "mocks/map-iruinai.html", icon: "🏠" },
+  { name: "Zone Meet", category: "zenly", summary: "半径 500m の偶然出会い", url: "mocks/map-zonemeet.html", icon: "📡" },
+  { name: "SOS Auto Share", category: "zenly", summary: "災害時だけ家族と自動共有", url: "mocks/map-sos.html", icon: "🚨" },
+  { name: "Routine", category: "zenly", summary: "「今日もこのカフェ」を仲間と", url: "mocks/map-routine.html", icon: "☕" },
+  { name: "Parental Light", category: "zenly", summary: "通学路だけ自動共有", url: "mocks/map-parental.html", icon: "🛤️" },
+  { name: "Couple Map", category: "zenly", summary: "二人だけの思い出マップ", url: "mocks/map-couple.html", icon: "💞" },
+  { name: "実家マップ", category: "zenly", summary: "離れた家族と同じ地図を編む", url: "mocks/map-jikka.html", icon: "🏯" },
+  { name: "Alumni Map", category: "zenly", summary: "同窓生の県単位現在地", url: "mocks/map-alumni.html", icon: "🎓" },
+  { name: "Trip Co-Planner", category: "zenly", summary: "友人グループで旅程を共同編集", url: "mocks/map-trip.html", icon: "🌸" },
+  { name: "Day Trace", category: "zenly", summary: "1 日の足跡を 1 枚絵に", url: "mocks/map-daytrace.html", icon: "🖋️" },
+  { name: "Urban Explorer", category: "zenly", summary: "都市探検家ランキング", url: "mocks/map-explorer.html", icon: "🏆" },
+  { name: "Time Capsule", category: "zenly", summary: "過去の街にメッセージ", url: "mocks/map-capsule.html", icon: "📮" },
+  { name: "MicroEvent", category: "zenly", summary: "半径 500m の今", url: "mocks/map-microevent.html", icon: "📣" },
+  { name: "Hashtag Walk", category: "zenly", summary: "#朝散歩 で緩く繋がる", url: "mocks/map-hashtag.html", icon: "🌅" },
+  { name: "Travel Stats", category: "zenly", summary: "1 ヶ月の移動を可視化", url: "mocks/map-stats.html", icon: "📊" },
+  { name: "家族のパルス", category: "zenly", summary: "実家の今朝の気配", url: "mocks/map-pulse.html", icon: "💗" },
+
+  // 地図 深掘り (3)
+  { name: "OMOTE JAPAN", category: "map", summary: "外国人の SUGOI が地図になる", url: "mocks/32-omote-japan.html", icon: "🗾" },
+  { name: "Sanpo Quest", category: "map", summary: "知らなかった地元を、今日見つける", url: "mocks/37-sanpo-quest.html", icon: "🏃" },
+  { name: "MINE", category: "map", summary: "自分の足跡を、自分だけの地図に", url: "mocks/38-mine-footprint.html", icon: "👣" },
+];
+
+const categoryLabels = { pain: "Pain 派生", zenly: "Zenly 後継", map: "地図 深掘り" };
+
+function render(filter = "all", search = "") {
+  const grid = document.getElementById("grid");
+  const filtered = mocks.filter(m => {
+    const matchFilter = filter === "all" || m.category === filter;
+    const q = search.trim().toLowerCase();
+    const matchSearch = !q || m.name.toLowerCase().includes(q) || m.summary.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  grid.innerHTML = filtered.map(m => `
+    <a class="card" href="${m.url}">
+      <div class="cat ${m.category}">${categoryLabels[m.category]}</div>
+      <div class="card-icon">${m.icon}</div>
+      <h3>${m.name}</h3>
+      <p>${m.summary}</p>
+      <span class="open-link">View Mock</span>
+    </a>
+  `).join("");
+  document.getElementById("count-display").textContent = `Showing ${filtered.length} of ${mocks.length}`;
+}
+
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    render(chip.dataset.filter, document.getElementById("search").value);
+  });
+});
+
+document.getElementById("search").addEventListener("input", e => {
+  const active = document.querySelector(".chip.active").dataset.filter;
+  render(active, e.target.value);
+});
+
+render();
+</script>
+
+</body>
+</html>

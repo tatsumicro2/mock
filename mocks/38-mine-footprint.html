@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MINE — 自分の足跡を、自分だけの地図に。</title>
+<meta name="description" content="完全ローカル処理で、位置履歴を美しい人生のアーカイブに変える。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        oklch(96% 0.005 60);
+    --bg-card:   oklch(98% 0.003 60);
+    --ink:       oklch(18% 0.02 30);
+    --ink-sub:   oklch(45% 0.02 30);
+    --sepia:     oklch(62% 0.08 55);
+    --sepia-dk:  oklch(35% 0.06 45);
+    --line:      oklch(85% 0.01 60);
+    --accent:    oklch(55% 0.15 35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Shippori Mincho", "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "Space Grotesk", monospace; font-weight: 500; }
+
+  /* Grain texture */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+  }
+
+  header {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo {
+    font-size: 20px; font-weight: 800; letter-spacing: 0.3em;
+  }
+  nav ul { display: flex; list-style: none; gap: 28px; font-size: 13px; letter-spacing: 0.08em; }
+  nav ul a { color: var(--ink-sub); }
+  .btn {
+    padding: 12px 24px; border: 1px solid var(--ink); background: transparent;
+    font-family: "Space Grotesk"; font-weight: 500; font-size: 13px;
+    letter-spacing: 0.08em; cursor: pointer; transition: all .2s;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: var(--sepia-dk); border-color: var(--sepia-dk); }
+
+  /* Hero - quiet, personal */
+  .hero { padding: 96px 0 64px; text-align: center; position: relative; }
+  .hero-kicker {
+    font-family: "Space Grotesk"; font-size: 12px; letter-spacing: 0.3em;
+    color: var(--sepia); text-transform: uppercase; margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 96px); font-weight: 400;
+    line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 32px;
+  }
+  .hero h1 em { font-style: italic; color: var(--sepia); }
+  .hero .lead {
+    max-width: 580px; margin: 0 auto 40px;
+    font-size: 18px; color: var(--ink-sub);
+  }
+  .hero-ctas { display: flex; gap: 12px; justify-content: center; }
+
+  /* Map visual - personal journey */
+  .journey {
+    margin: 64px auto 0; max-width: 960px;
+    aspect-ratio: 16/9;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .journey::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 25% 30%, color-mix(in oklch, var(--sepia) 15%, transparent), transparent 40%),
+      radial-gradient(circle at 70% 60%, color-mix(in oklch, var(--accent) 10%, transparent), transparent 40%),
+      radial-gradient(circle at 85% 25%, color-mix(in oklch, var(--sepia) 12%, transparent), transparent 35%);
+  }
+  .journey svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .journey-label {
+    position: absolute;
+    font-family: "Space Grotesk"; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .journey-label.tl { top: 24px; left: 32px; }
+  .journey-label.br { bottom: 24px; right: 32px; color: var(--sepia-dk); }
+  .year-stamp {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: clamp(80px, 12vw, 180px); font-weight: 400;
+    color: color-mix(in oklch, var(--sepia) 20%, transparent);
+    pointer-events: none;
+  }
+
+  /* Privacy first panel */
+  .privacy {
+    padding: 96px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-card);
+  }
+  .privacy-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+  .privacy-visual {
+    aspect-ratio: 1; background: var(--ink); color: var(--bg);
+    padding: 40px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .privacy-visual::before {
+    content: ""; position: absolute; inset: 12px; border: 1px solid oklch(30% 0.02 30);
+  }
+  .privacy-visual .label {
+    font-family: "Space Grotesk"; font-size: 11px; letter-spacing: 0.2em;
+    color: var(--sepia); position: relative;
+  }
+  .privacy-visual .big {
+    font-size: 64px; font-weight: 800; line-height: 0.95; position: relative;
+  }
+  .privacy-visual .desc {
+    font-family: "Space Grotesk"; font-size: 13px; color: oklch(78% 0.02 60);
+    position: relative; line-height: 1.6;
+  }
+  .privacy h2 {
+    font-size: clamp(36px, 4vw, 56px); font-weight: 400;
+    line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 24px;
+  }
+  .privacy p {
+    font-size: 17px; color: var(--ink-sub); margin-bottom: 16px;
+  }
+  .privacy ul {
+    list-style: none; margin-top: 32px; border-top: 1px solid var(--line);
+  }
+  .privacy li {
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+    display: flex; gap: 16px; align-items: center;
+  }
+  .privacy li .check {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: color-mix(in oklch, var(--sepia) 20%, var(--bg));
+    display: grid; place-items: center;
+    font-family: "Space Grotesk"; color: var(--sepia-dk); flex-shrink: 0;
+  }
+  .privacy li .txt strong { display: block; font-weight: 800; margin-bottom: 2px; }
+  .privacy li .txt span { font-family: "Space Grotesk"; color: var(--ink-sub); font-size: 14px; }
+
+  /* Stats panel - sample insights */
+  section { padding: 96px 0; }
+  .section-title {
+    text-align: center; margin-bottom: 16px;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 400; letter-spacing: -0.015em;
+  }
+  .section-lead {
+    text-align: center; max-width: 580px; margin: 0 auto 64px;
+    font-size: 17px; color: var(--ink-sub);
+  }
+  .insights {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto; gap: 16px;
+  }
+  .insight {
+    background: var(--bg-card); border: 1px solid var(--line); padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .insight.hero-ins {
+    grid-row: span 2; background: var(--ink); color: var(--bg);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .insight .kicker {
+    font-family: "Space Grotesk"; font-size: 11px; letter-spacing: 0.12em;
+    color: var(--sepia); margin-bottom: 12px; text-transform: uppercase;
+  }
+  .insight.hero-ins .kicker { color: var(--sepia); }
+  .insight .big {
+    font-size: clamp(36px, 3.5vw, 56px); font-weight: 400; line-height: 1.05;
+    margin: 0; letter-spacing: -0.01em;
+  }
+  .insight.hero-ins .big { font-size: clamp(48px, 5vw, 80px); font-weight: 800; }
+  .insight .sub { font-family: "Space Grotesk"; font-size: 13px; color: var(--ink-sub); margin-top: 8px; }
+  .insight.hero-ins .sub { color: oklch(80% 0.02 60); margin-top: 16px; }
+
+  /* Fotobook CTA */
+  .fotobook {
+    background: var(--sepia-dk); color: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  .fotobook-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .fotobook h2 {
+    font-size: clamp(36px, 4.5vw, 64px); font-weight: 400; letter-spacing: -0.01em;
+    color: var(--bg); line-height: 1.1; margin-bottom: 24px;
+  }
+  .fotobook h2 em { font-style: italic; color: var(--sepia); }
+  .fotobook p { color: oklch(85% 0.03 55); font-size: 17px; }
+  .book {
+    aspect-ratio: 3/4; background: oklch(30% 0.04 40);
+    box-shadow: -30px 30px 60px oklch(0% 0 0 / 0.4);
+    padding: 48px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; border-left: 6px solid var(--sepia);
+  }
+  .book-head { font-family: "Space Grotesk"; font-size: 12px; letter-spacing: 0.2em; color: var(--sepia); }
+  .book-title { font-size: 40px; font-weight: 400; line-height: 1.1; color: var(--bg); }
+  .book-foot { font-family: "Space Grotesk"; font-size: 11px; color: oklch(75% 0.02 60); letter-spacing: 0.1em; }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    background: var(--line); border: 1px solid var(--line);
+    max-width: 880px; margin: 0 auto;
+  }
+  .price-tier { background: var(--bg-card); padding: 48px; }
+  .price-tier h3 { font-size: 24px; margin-bottom: 12px; letter-spacing: 0.08em; }
+  .price-tier .amt { font-family: "Space Grotesk"; font-weight: 300; font-size: 56px; margin: 20px 0; }
+  .price-tier .amt .per { font-size: 16px; color: var(--ink-sub); }
+  .price-tier ul { list-style: none; margin-top: 24px; }
+  .price-tier li { padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 15px; color: var(--ink-sub); }
+  .price-tier.pro { background: var(--ink); color: var(--bg); }
+  .price-tier.pro .amt .per,
+  .price-tier.pro li { color: oklch(75% 0.02 60); border-color: oklch(28% 0.02 30); }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 48px 0;
+    text-align: center; color: var(--ink-sub); font-size: 13px;
+    font-family: "Space Grotesk"; letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 900px) {
+    .privacy-grid, .fotobook-grid { grid-template-columns: 1fr; gap: 48px; }
+    .insights { grid-template-columns: 1fr 1fr; }
+    .insight.hero-ins { grid-row: auto; grid-column: span 2; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">MINE</div>
+    <nav>
+      <ul>
+        <li><a href="#privacy">プライバシー</a></li>
+        <li><a href="#insights">振り返り</a></li>
+        <li><a href="#book">フォトブック</a></li>
+        <li><a href="#price">料金</a></li>
+      </ul>
+    </nav>
+    <button class="btn">ダウンロード</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-kicker">A personal cartography · 2026</div>
+    <h1>あなたの足跡を、<br><em>あなただけ</em>の地図に。</h1>
+    <p class="lead">
+      位置情報の履歴を、美しい人生のアーカイブに変えます。
+      データは端末の中だけ。クラウドには、何も、送りません。
+    </p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary">Mac 版をダウンロード</button>
+      <button class="btn">iPhone 版（近日）</button>
+    </div>
+    <div class="journey">
+      <span class="journey-label tl mono">2025 · 全足跡</span>
+      <span class="journey-label br mono">192 都市 · 18 都道府県</span>
+      <div class="year-stamp mono">2025</div>
+      <svg viewBox="0 0 960 540" preserveAspectRatio="none">
+        <g stroke="oklch(55% 0.08 55)" stroke-width="1.5" fill="none" opacity="0.6">
+          <path d="M120,280 Q180,260 220,290 T300,250 T380,270 T440,220 T520,280 T600,260 T680,290 T760,240" stroke-width="2"/>
+          <path d="M220,290 L250,350 L280,330 L320,380"/>
+          <path d="M440,220 L480,180 L510,200"/>
+          <path d="M600,260 L650,340 L620,400"/>
+        </g>
+        <g fill="oklch(50% 0.12 35)">
+          <circle cx="120" cy="280" r="6"/>
+          <circle cx="220" cy="290" r="6"/>
+          <circle cx="380" cy="270" r="6"/>
+          <circle cx="520" cy="280" r="6"/>
+          <circle cx="680" cy="290" r="6"/>
+          <circle cx="760" cy="240" r="6"/>
+          <circle cx="280" cy="330" r="4" opacity="0.7"/>
+          <circle cx="480" cy="180" r="4" opacity="0.7"/>
+          <circle cx="650" cy="340" r="4" opacity="0.7"/>
+          <circle cx="620" cy="400" r="4" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="privacy">
+  <div class="container">
+    <div class="privacy-grid">
+      <div class="privacy-visual">
+        <div class="label">Architecture</div>
+        <div class="big mono">100%<br>LOCAL</div>
+        <div class="desc">
+          All your location data stays on this device.<br>
+          No sync. No cloud. No telemetry.<br>
+          Verified by open source.
+        </div>
+      </div>
+      <div>
+        <h2>クラウドに<em style="color: var(--sepia);">上げない</em>、という信頼。</h2>
+        <p>
+          MINE は、Google Location History を読み込んで解析する処理を、すべてブラウザ上で完結させます。あなたの動線が外に出ることはありません。
+        </p>
+        <ul>
+          <li>
+            <span class="check mono">01</span>
+            <div class="txt">
+              <strong>ローカル処理のみ</strong>
+              <span>IndexedDB と Web Worker で解析。通信は CDN のみ。</span>
+            </div>
+          </li>
+          <li>
+            <span class="check mono">02</span>
+            <div class="txt">
+              <strong>アカウント不要</strong>
+              <span>メールアドレスもログインも要求しません。</span>
+            </div>
+          </li>
+          <li>
+            <span class="check mono">03</span>
+            <div class="txt">
+              <strong>ソースコード公開</strong>
+              <span>GitHub で実装を検証できます。MIT License。</span>
+            </div>
+          </li>
+          <li>
+            <span class="check mono">04</span>
+            <div class="txt">
+              <strong>ワンクリック削除</strong>
+              <span>アンインストール = 完全消去。残存データはゼロ。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="insights" class="container">
+  <h2 class="section-title">あなたの 1 年を、<br>5 つの発見で。</h2>
+  <p class="section-lead">データから自動で抽出される、振り返りのきっかけ。</p>
+  <div class="insights">
+    <div class="insight hero-ins">
+      <div class="kicker mono">Most visited</div>
+      <div>
+        <div class="big">松本駅前の<br>喫茶店、<br>48 回。</div>
+        <div class="sub">毎週木曜の午後、平均 1 時間 20 分の滞在。2025 年最大の定点。</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="kicker mono">First visit</div>
+      <div class="big">12</div>
+      <div class="sub">初めて訪れた都市</div>
+    </div>
+    <div class="insight">
+      <div class="kicker mono">Longest walk</div>
+      <div class="big">22<span style="font-size: 0.5em;">km</span></div>
+      <div class="sub">6 月 3 日、戸隠古道</div>
+    </div>
+    <div class="insight">
+      <div class="kicker mono">Travel days</div>
+      <div class="big">67</div>
+      <div class="sub">家を離れて過ごした日</div>
+    </div>
+    <div class="insight">
+      <div class="kicker mono">Quiet streak</div>
+      <div class="big">14<span style="font-size: 0.5em;">日</span></div>
+      <div class="sub">同じ場所だけに居た最長連続</div>
+    </div>
+    <div class="insight" style="grid-column: span 2;">
+      <div class="kicker mono">Trajectory</div>
+      <div class="big">軌跡がもっとも静かだったのは 1 月。</div>
+      <div class="sub">年初 3 週間で移動距離は 62km、年間平均の 1 / 7。</div>
+    </div>
+    <div class="insight">
+      <div class="kicker mono">New</div>
+      <div class="big">豊橋</div>
+      <div class="sub">年内の移住地</div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="fotobook">
+  <div class="container">
+    <div class="fotobook-grid">
+      <div class="book">
+        <div class="book-head">MINE · Fotobook Edition</div>
+        <div class="book-title">2025<br>の足跡</div>
+        <div class="book-foot">68 pp. · 豊橋 — 松本 — 戸隠</div>
+      </div>
+      <div>
+        <h2>年末に、<em>一冊</em>の記録として。</h2>
+        <p>
+          1 年の軌跡を、48〜120 ページのフォトブックにレンダリング。
+          PDF 書き出しは ¥3,500、印刷製本は ¥7,800 から。
+          親へのギフトに、あるいは数十年後の自分への手紙として。
+        </p>
+        <div style="margin-top: 32px;">
+          <button class="btn" style="background: var(--sepia); border-color: var(--sepia); color: var(--ink);">サンプル PDF を見る</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" class="container">
+  <h2 class="section-title">料金</h2>
+  <p class="section-lead">サブスクでも、買い切りでも。</p>
+  <div class="pricing-grid">
+    <div class="price-tier">
+      <h3>Free</h3>
+      <div class="amt">¥0 <span class="per">/ 月</span></div>
+      <ul>
+        <li>月次ダッシュボード</li>
+        <li>上位 20 スポットの可視化</li>
+        <li>年間サマリ 1 回</li>
+        <li>PDF 書き出し（透かし入り）</li>
+      </ul>
+    </div>
+    <div class="price-tier pro">
+      <h3>Pro</h3>
+      <div class="amt">¥680 <span class="per">/ 月</span></div>
+      <ul>
+        <li>全履歴を解析（期間制限なし）</li>
+        <li>すべての統計 / インサイト</li>
+        <li>PDF 書き出し無制限・透かしなし</li>
+        <li>印刷フォトブック注文 10% OFF</li>
+        <li>広告なし、永久にローカル処理</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 MINE — A quiet tool for people who walk.
+  </div>
+</footer>
+
+</body>
+</html>

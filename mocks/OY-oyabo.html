@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OYABO — 親子で「交渉」できるスクリーンタイム。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(98% 0.01 60);
+    --orange: oklch(72% 0.16 50);
+    --orange-dk: oklch(50% 0.16 45);
+    --sky: oklch(75% 0.13 230);
+    --sky-dk: oklch(45% 0.14 235);
+    --ink: oklch(22% 0.02 60);
+    --ink-sub: oklch(48% 0.02 60);
+    --line: oklch(88% 0.01 60);
+    --card: white;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Zen Maru Gothic", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 20px 0; }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; font-family: "Outfit"; }
+  .logo-mark { width: 36px; height: 36px; background: var(--orange); border-radius: 50%; display: grid; place-items: center; color: white; }
+  .btn { padding: 12px 24px; border-radius: 12px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-orange { background: var(--orange); color: white; }
+
+  .hero { padding: 60px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  h1 { font-size: clamp(38px, 4.8vw, 60px); font-weight: 900; line-height: 1.15; margin-bottom: 24px; letter-spacing: -0.02em; }
+  h1 .em-orange { color: var(--orange-dk); }
+  h1 .em-sky { color: var(--sky-dk); }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; }
+
+  .negotiation {
+    background: var(--card); border-radius: 24px; padding: 28px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px oklch(50% 0.05 60 / 0.2);
+  }
+  .neg-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .neg-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; font-weight: 900; color: white; font-size: 16px;
+  }
+  .neg-avatar.kid { background: var(--sky-dk); }
+  .neg-avatar.parent { background: var(--orange-dk); }
+  .neg-bubble {
+    background: oklch(96% 0.02 60); border-radius: 16px; padding: 14px 18px;
+    flex: 1; font-size: 14px; line-height: 1.6;
+  }
+  .neg-bubble.proposal { background: oklch(95% 0.04 230); }
+  .neg-bubble.counter { background: oklch(95% 0.04 60); }
+  .neg-bubble strong { display: block; margin-bottom: 4px; font-size: 12px; color: var(--ink-sub); }
+  .neg-action {
+    display: flex; gap: 8px; padding: 16px;
+    background: oklch(94% 0.02 60); border-radius: 16px; margin-top: 16px;
+  }
+  .neg-action button {
+    flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 700; font-size: 13px; font-family: inherit;
+  }
+  .neg-action .approve { background: var(--orange); color: white; }
+  .neg-action .reject { background: white; color: var(--ink); border: 1px solid var(--line); }
+  .neg-action .counter-btn { background: var(--sky); color: white; }
+
+  section { padding: 60px 0; }
+  .section-title { font-size: 36px; font-weight: 900; text-align: center; margin-bottom: 12px; }
+  .section-lead { color: var(--ink-sub); text-align: center; margin-bottom: 48px; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pillar { padding: 28px; background: var(--card); border-radius: 20px; border: 1px solid var(--line); }
+  .pillar.kid { background: oklch(95% 0.04 230); }
+  .pillar.parent { background: oklch(96% 0.04 60); }
+  .pillar.together { background: oklch(95% 0.03 145); }
+  .pillar h4 { font-size: 22px; margin-bottom: 12px; font-weight: 900; }
+  .pillar .icon { font-size: 40px; margin-bottom: 12px; }
+  .pillar p { font-size: 14px; color: var(--ink-sub); }
+
+  .cta { background: var(--ink); color: white; border-radius: 24px; padding: 60px 40px; text-align: center; margin: 40px 0; }
+  .cta h2 { font-size: 32px; margin-bottom: 12px; }
+  .cta p { color: oklch(80% 0.02 60); margin-bottom: 24px; }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--ink-sub); font-size: 13px; text-align: center; }
+
+  @media (max-width: 800px) {
+    .hero-grid, .pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">親</span>OYABO</div>
+    <button class="btn btn-primary">家族で始める</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <h1>「禁止」じゃなくて、<br><span class="em-sky">交渉</span>。<br><span class="em-orange">親と子</span>のスクリーンタイム。</h1>
+      <p class="lead">「もう 1 時間だけ」って言われたら、頭ごなしに NO じゃなく、条件を出せる。子は申請、親は承認・カウンター提案。デバイス横断で 1 つの画面に。</p>
+      <button class="btn btn-orange" style="padding: 14px 28px; font-size: 15px;">家族プランを試す</button>
+    </div>
+    <div class="negotiation">
+      <div class="neg-row">
+        <div class="neg-avatar kid">息</div>
+        <div class="neg-bubble proposal">
+          <strong>長男（小4）からの申請 ・ 16:23</strong>
+          宿題終わった！YouTube 30 分 + Roblox 1 時間 ください
+        </div>
+      </div>
+      <div class="neg-row">
+        <div class="neg-avatar parent">親</div>
+        <div class="neg-bubble counter">
+          <strong>パパからのカウンター ・ 16:25</strong>
+          OK！ ただし Roblox は 45 分にしよう。代わりに明日もう 15 分 OK
+        </div>
+      </div>
+      <div class="neg-row">
+        <div class="neg-avatar kid">息</div>
+        <div class="neg-bubble proposal">
+          <strong>長男からの返事 ・ 16:26</strong>
+          わかった！じゃあそれで 👍
+        </div>
+      </div>
+      <div class="neg-action">
+        <button class="approve">✓ 合意成立</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">3 つの柱</h2>
+  <p class="section-lead">親も子も納得できる、ルールのつくり方。</p>
+  <div class="pillars">
+    <div class="pillar kid">
+      <div class="icon">🧒</div>
+      <h4>子が申請する</h4>
+      <p>「YouTube 30 分」「Roblox 1 時間」をパッと送るだけ。理由も書ける。</p>
+    </div>
+    <div class="pillar parent">
+      <div class="icon">👨‍👩</div>
+      <h4>親はカウンター OK</h4>
+      <p>承認、却下、または「45 分なら OK」と条件付き提案。記録も残る。</p>
+    </div>
+    <div class="pillar together">
+      <div class="icon">🤝</div>
+      <h4>合意は自動で守られる</h4>
+      <p>iOS / Android / Switch / Roblox / iPad に時間制限を一括で配信。</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="cta">
+    <h2>怒鳴らない、奪わない、納得する。</h2>
+    <p>家族プラン 月 580 円（4 名）。デバイス無制限、学校団体プランあり。</p>
+    <button class="btn btn-orange">無料で家族を招待</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 OYABO — Negotiate, don't dictate.
+</footer>
+
+</body>
+</html>

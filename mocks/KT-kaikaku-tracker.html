@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>改悪トラッカー — 知らずに損する、を防ぐ。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(15% 0.02 30);
+    --bg-2: oklch(18% 0.02 30);
+    --ink: oklch(95% 0.01 80);
+    --ink-sub: oklch(65% 0.02 80);
+    --warn: oklch(72% 0.18 60);
+    --danger: oklch(60% 0.22 25);
+    --good: oklch(65% 0.15 145);
+    --line: oklch(28% 0.02 30);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Outfit", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--warn); color: var(--bg); display: grid; place-items: center; font-weight: 900; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .btn { padding: 10px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--warn); color: var(--bg); }
+
+  .hero { padding: 80px 0 40px; }
+  .pulse-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: color-mix(in oklch, var(--danger) 15%, transparent);
+    color: var(--danger); font-weight: 700; font-size: 12px;
+    border: 1px solid color-mix(in oklch, var(--danger) 30%, transparent);
+    margin-bottom: 24px;
+  }
+  .pulse-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; }
+  h1 .em { color: var(--warn); }
+  .lead { font-size: 17px; color: var(--ink-sub); margin-bottom: 32px; max-width: 520px; }
+
+  .alert-list { margin-top: 60px; display: flex; flex-direction: column; gap: 12px; }
+  .alert {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 24px; display: grid; grid-template-columns: 80px 1fr auto; gap: 20px; align-items: center;
+  }
+  .alert.bad { border-left: 4px solid var(--danger); }
+  .alert.warn { border-left: 4px solid var(--warn); }
+  .alert.good { border-left: 4px solid var(--good); }
+  .alert .date { font-family: "Outfit"; font-size: 13px; color: var(--ink-sub); font-weight: 700; }
+  .alert .body h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .alert .body p { font-size: 13px; color: var(--ink-sub); }
+  .alert .impact { font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+  .alert .impact.bad { background: color-mix(in oklch, var(--danger) 20%, transparent); color: var(--danger); }
+  .alert .impact.warn { background: color-mix(in oklch, var(--warn) 20%, transparent); color: var(--warn); }
+  .alert .impact.good { background: color-mix(in oklch, var(--good) 20%, transparent); color: var(--good); }
+
+  section { padding: 60px 0; }
+  .section-title { font-size: 32px; font-weight: 900; margin-bottom: 16px; }
+  .section-lead { color: var(--ink-sub); margin-bottom: 40px; max-width: 540px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .stat { padding: 24px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+  .stat .num { font-family: "Outfit"; font-size: 32px; font-weight: 900; color: var(--warn); }
+  .stat .label { font-size: 12px; color: var(--ink-sub); margin-top: 4px; }
+
+  .cta { background: var(--warn); color: var(--bg); border-radius: 16px; padding: 60px 40px; text-align: center; margin: 40px 0; }
+  .cta h2 { font-size: 32px; margin-bottom: 12px; font-weight: 900; }
+  .cta p { margin-bottom: 24px; }
+  .cta .btn { background: var(--bg); color: var(--ink); }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--ink-sub); font-size: 13px; text-align: center; }
+
+  @media (max-width: 800px) {
+    .alert { grid-template-columns: 1fr; gap: 12px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">!</span>改悪トラッカー</div>
+    <button class="btn btn-primary">無料登録</button>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="pulse-tag">3 件の新着改悪あり</div>
+  <h1>知らずに <span class="em">損する</span>、<br>を防ぐ。</h1>
+  <p class="lead">PayPay / Netflix / Discord / Roblox … 利用規約と料金は毎月変わる。改悪を毎日 AI が検知し、影響額と代替手段を即お知らせ。</p>
+  <button class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;">無料で監視を始める</button>
+
+  <div class="alert-list">
+    <div class="alert bad">
+      <div class="date">2026<br>06.02</div>
+      <div class="body">
+        <h4>PayPay カード — ポイント還元 大幅改悪</h4>
+        <p>公共料金 0.5% へ半減 / 他社チャージ ポイント付与終了 / ポイント払いが付与対象外。月平均 −1,200 円相当。</p>
+      </div>
+      <span class="impact bad">−1,200円/月</span>
+    </div>
+    <div class="alert bad">
+      <div class="date">2026<br>03.27</div>
+      <div class="body">
+        <h4>Netflix — 全プラン値上げ</h4>
+        <p>米から段階値上げ。日本も時間問題。広告プランへの誘導強化。</p>
+      </div>
+      <span class="impact bad">予測 −400円/月</span>
+    </div>
+    <div class="alert warn">
+      <div class="date">2026<br>04.10</div>
+      <div class="body">
+        <h4>YouTube Premium — 米で再値上げ</h4>
+        <p>個人プラン $13.99 → $15.99。日本は据え置き、Lite プランの活用を検討。</p>
+      </div>
+      <span class="impact warn">監視中</span>
+    </div>
+    <div class="alert good">
+      <div class="date">2026<br>02.18</div>
+      <div class="body">
+        <h4>dカード — 改悪に対抗、Vポイント連携強化</h4>
+        <p>新規入会で 8,000 ポイント。PayPay からの乗り換え候補。</p>
+      </div>
+      <span class="impact good">代替候補</span>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">監視中のサービス</h2>
+  <p class="section-lead">主要 200 サービス、毎日 3 回スキャン。</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="num">200+</div>
+      <div class="label">監視対象サービス</div>
+    </div>
+    <div class="stat">
+      <div class="num">3 回</div>
+      <div class="label">毎日のスキャン</div>
+    </div>
+    <div class="stat">
+      <div class="num">42</div>
+      <div class="label">2026 年 4 月までの改悪検知</div>
+    </div>
+    <div class="stat">
+      <div class="num">¥0</div>
+      <div class="label">監視を始める費用</div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="cta">
+    <h2>1 ヶ月遅れて損するな。</h2>
+    <p>無料で 5 サービス監視。Pro は月 580 円で無制限 + 法人プランあり。</p>
+    <button class="btn">監視を始める</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 改悪トラッカー — Watch the fine print, so you don't have to.
+</footer>
+
+</body>
+</html>

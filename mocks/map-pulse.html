@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kazoku Pulse — 実家の今朝の気配</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:oklch(98% 0.012 15); --ink:oklch(22% 0.04 15); --sub:oklch(48% 0.02 15); --rose:oklch(70% 0.13 18); --rose-dk:oklch(50% 0.16 15); --green:oklch(55% 0.13 145); --line:oklch(88% 0.012 15); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Klee One",serif; background:var(--bg); color:var(--ink); line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .container { max-width:1080px; margin:0 auto; padding:0 32px; }
+  header { padding:24px 0; }
+  .nav { display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size:24px; font-weight:600; }
+  .btn { padding:12px 24px; border:1px solid var(--rose-dk); background:var(--rose-dk); color:white; font-family:inherit; cursor:pointer; border-radius:8px; }
+  .hero { padding:60px 0; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; }
+  h1 { font-size:clamp(40px,5vw,58px); font-weight:400; line-height:1.2; margin-bottom:24px; }
+  h1 em { color:var(--rose-dk); }
+  .lead { font-size:17px; color:var(--sub); margin-bottom:32px; max-width:480px; }
+  .pulse-card { background:white; border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:0 30px 60px -30px oklch(40% 0.05 15 / 0.15); }
+  .ph { font-family:"Inter"; font-size:11px; letter-spacing:0.15em; color:var(--sub); text-transform:uppercase; margin-bottom:8px; }
+  .greet { font-size:18px; font-weight:600; margin-bottom:16px; }
+  .heartbeat { display:flex; align-items:center; gap:12px; padding:16px; background:color-mix(in oklch, var(--green) 8%, transparent); border-radius:12px; margin-bottom:16px; border:1px solid color-mix(in oklch, var(--green) 25%, transparent); }
+  .heartbeat .icon { font-size:28px; animation:beat 2s infinite; }
+  @keyframes beat { 50%{transform:scale(1.15);} }
+  .heartbeat .body p { font-size:14px; }
+  .heartbeat .body small { color:var(--sub); font-size:12px; }
+  .data-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .data-item { padding:14px; border:1px solid var(--line); border-radius:10px; }
+  .data-item .lbl { font-family:"Inter"; font-size:10px; letter-spacing:0.15em; color:var(--sub); text-transform:uppercase; }
+  .data-item .val { font-size:18px; font-weight:600; margin-top:4px; }
+  .data-item .delta { font-family:"Inter"; font-size:11px; color:var(--green); margin-top:2px; }
+  section { padding:60px 0; }
+  .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .p-card { padding:24px; background:white; border-radius:16px; border:1px solid var(--line); border-top:4px solid var(--rose-dk); }
+  .p-card h4 { font-size:18px; margin-bottom:8px; color:var(--rose-dk); }
+  .p-card p { font-size:14px; color:var(--sub); }
+  footer { padding:40px 0; border-top:1px solid var(--line); text-align:center; color:var(--sub); font-size:13px; }
+  @media (max-width:800px){ .grid,.principles{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">家族のパルス</div><button class="btn">家族で始める</button></div></header>
+<section class="hero container">
+  <div class="grid">
+    <div>
+      <h1>朝、母さんが<br><em>起きた</em>。</h1>
+      <p class="lead">毎朝の体重と「家にいる」だけ家族で共有。重い見守りでなく、軽い安心。離れて暮らす親が今日も無事に朝を迎えたことが、5 秒で分かる。</p>
+      <button class="btn" style="padding:14px 28px;">家族プランを始める</button>
+    </div>
+    <div class="pulse-card">
+      <div class="ph">2026.04.27 · TUE · MORNING</div>
+      <div class="greet">母さんからのパルス</div>
+      <div class="heartbeat">
+        <div class="icon">💗</div>
+        <div class="body"><p><b>家にいます</b> · 7:23 起床</p><small>昨日の睡眠は 7 時間 12 分</small></div>
+      </div>
+      <div class="data-grid">
+        <div class="data-item"><div class="lbl">Weight</div><div class="val">52.3 kg</div><div class="delta">±0 kg / 7d</div></div>
+        <div class="data-item"><div class="lbl">Steps yesterday</div><div class="val">4,820</div><div class="delta">+12% / avg</div></div>
+        <div class="data-item"><div class="lbl">Mood</div><div class="val">😊 良好</div></div>
+        <div class="data-item"><div class="lbl">Last out</div><div class="val">昨日 14:30</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="principles">
+    <div class="p-card"><h4>監視じゃない</h4><p>位置情報も詳細な行動も追わない。「今朝も無事」だけが伝わる。</p></div>
+    <div class="p-card"><h4>1 タップ</h4><p>親は朝の体重計に乗るだけ。Wi-Fi 連携で自動共有。アプリは開かなくていい。</p></div>
+    <div class="p-card"><h4>異変に気づく</h4><p>3 日連続で体重急変・歩数ゼロなどがあると、家族にそっと通知。</p></div>
+  </div>
+</section>
+<footer>© 2026 家族のパルス — A heartbeat from far away.</footer>
+</body>
+</html>
